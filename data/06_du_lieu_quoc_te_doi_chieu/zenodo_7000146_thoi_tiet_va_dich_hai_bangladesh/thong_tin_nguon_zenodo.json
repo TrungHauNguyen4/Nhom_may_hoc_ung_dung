@@ -1,0 +1,16 @@
+{
+  "ma_ban_ghi_zenodo": 7000146,
+  "ma_doi": "10.5281/zenodo.7000146",
+  "tieu_de": "Influence of unusual weather on pest outbreaks and rice production in Bangladesh",
+  "ngay_cong_bo": "1999-12-01",
+  "tac_gia": [
+    {
+      "ho_ten": "Islam, Z.",
+      "don_vi": null
+    }
+  ],
+  "giay_phep": {
+    "ma_ban_ghi_zenodo": "cc-by-4.0"
+  },
+  "so_luong_tep": 1
+}

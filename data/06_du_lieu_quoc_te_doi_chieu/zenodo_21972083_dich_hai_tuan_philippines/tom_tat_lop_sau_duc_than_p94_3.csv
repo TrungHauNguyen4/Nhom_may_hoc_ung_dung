@@ -1,0 +1,5 @@
+﻿doi_tuong_dich_hai,ma_phan_vi,nguong_so_luong_ca_the,tap_du_lieu,nhan_nhi_phan,so_luong_mau
+WSB,P94.3,134.195,test,0,70
+WSB,P94.3,134.195,test,1,4
+WSB,P94.3,134.195,train,0,275
+WSB,P94.3,134.195,train,1,17

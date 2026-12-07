@@ -1,0 +1,105 @@
+﻿ma_vung,tuan_trong_nam,thang_uoc_tinh,mua_vu_chinh,mua_vu_goi_dau,giai_doan_sinh_truong_pho_bien,la_giai_doan_chuyen_vu,nhom_benh_nguy_co_chinh
+DBSCL,1,1,Dong_Xuan,,Lam_dong,0,"Dao_on_la,Dao_on_co_bong"
+DBSH,1,1,Chiem_Xuan,,Lam_dat_Gieo_ma,0,It_benh
+DBSCL,2,1,Dong_Xuan,,Lam_dong,0,"Dao_on_la,Dao_on_co_bong"
+DBSH,2,1,Chiem_Xuan,,Lam_dat_Gieo_ma,0,It_benh
+DBSCL,3,1,Dong_Xuan,,Lam_dong,0,"Dao_on_la,Dao_on_co_bong"
+DBSH,3,1,Chiem_Xuan,,Lam_dat_Gieo_ma,0,It_benh
+DBSCL,4,1,Dong_Xuan,,Lam_dong,0,"Dao_on_la,Dao_on_co_bong"
+DBSH,4,1,Chiem_Xuan,,Lam_dat_Gieo_ma,0,It_benh
+DBSCL,5,1,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,5,1,Chiem_Xuan,,Ma / Hoi_xanh,0,Dao_on_la_som
+DBSCL,6,2,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,6,2,Chiem_Xuan,,Ma / Hoi_xanh,0,Dao_on_la_som
+DBSCL,7,2,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,7,2,Chiem_Xuan,,Ma / Hoi_xanh,0,Dao_on_la_som
+DBSCL,8,2,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,8,2,Chiem_Xuan,,Ma / Hoi_xanh,0,Dao_on_la_som
+DBSCL,9,2,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,9,2,Chiem_Xuan,,Ma / Hoi_xanh,0,Dao_on_la_som
+DBSCL,10,3,Dong_Xuan,,Tro_chin,0,"Dao_on_co_bong,Lem_lep_hat"
+DBSH,10,3,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,11,3,Dong_Xuan,He_Thu,Tro_chin / Ma,1,"Dao_on_co_bong,Bo_tri"
+DBSH,11,3,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,12,3,Dong_Xuan,He_Thu,Tro_chin / Ma,1,"Dao_on_co_bong,Bo_tri"
+DBSH,12,3,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,13,3,Dong_Xuan,He_Thu,Tro_chin / Ma,1,"Dao_on_co_bong,Bo_tri"
+DBSH,13,3,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,14,4,Dong_Xuan,He_Thu,Tro_chin / Ma,1,"Dao_on_co_bong,Bo_tri"
+DBSH,14,4,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,15,4,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,15,4,Chiem_Xuan,,De_nhanh,0,Dao_on_la
+DBSCL,16,4,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,16,4,Chiem_Xuan,,Lam_dong,0,"Dao_on_la,Kho_van"
+DBSCL,17,4,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,17,4,Chiem_Xuan,,Lam_dong,0,"Dao_on_la,Kho_van"
+DBSCL,18,4,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,18,4,Chiem_Xuan,,Lam_dong,0,"Dao_on_la,Kho_van"
+DBSCL,19,5,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,19,5,Chiem_Xuan,,Tro_chin,0,"Dao_on_co_bong,Kho_van,Bac_la"
+DBSCL,20,5,He_Thu,,De_nhanh,0,"Dao_on_la,Chay_bia_la"
+DBSH,20,5,Chiem_Xuan,,Tro_chin,0,"Dao_on_co_bong,Kho_van,Bac_la"
+DBSCL,21,5,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,21,5,Chiem_Xuan,,Tro_chin,0,"Dao_on_co_bong,Kho_van,Bac_la"
+DBSCL,22,5,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,22,5,Chiem_Xuan,,Tro_chin,0,"Dao_on_co_bong,Kho_van,Bac_la"
+DBSCL,23,6,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,23,6,Chiem_Xuan,,Tro_chin,0,"Dao_on_co_bong,Kho_van,Bac_la"
+DBSCL,24,6,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,24,6,Chiem_Xuan,Vu_Mua,Thu_hoach / Gieo_ma,1,It_benh
+DBSCL,25,6,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,25,6,Chiem_Xuan,Vu_Mua,Thu_hoach / Gieo_ma,1,It_benh
+DBSCL,26,6,He_Thu,,Lam_dong,0,"Chay_bia_la,Kho_van"
+DBSH,26,6,Chiem_Xuan,Vu_Mua,Thu_hoach / Gieo_ma,1,It_benh
+DBSCL,27,7,He_Thu,Thu_Dong,Tro_chin / Ma,1,"Chay_bia_la,Lem_lep_hat,Kho_van"
+DBSH,27,7,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,28,7,He_Thu,Thu_Dong,Tro_chin / Ma,1,"Chay_bia_la,Lem_lep_hat,Kho_van"
+DBSH,28,7,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,29,7,He_Thu,Thu_Dong,Tro_chin / Ma,1,"Chay_bia_la,Lem_lep_hat,Kho_van"
+DBSH,29,7,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,30,7,He_Thu,Thu_Dong,Tro_chin / Ma,1,"Chay_bia_la,Lem_lep_hat,Kho_van"
+DBSH,30,7,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,31,7,He_Thu,Thu_Dong,Tro_chin / Ma,1,"Chay_bia_la,Lem_lep_hat,Kho_van"
+DBSH,31,7,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,32,8,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,32,8,Vu_Mua,,De_nhanh,0,"Kho_van,Bac_la"
+DBSCL,33,8,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,33,8,Vu_Mua,,Lam_dong,0,"Bac_la,Kho_van"
+DBSCL,34,8,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,34,8,Vu_Mua,,Lam_dong,0,"Bac_la,Kho_van"
+DBSCL,35,8,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,35,8,Vu_Mua,,Lam_dong,0,"Bac_la,Kho_van"
+DBSCL,36,9,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,36,9,Vu_Mua,,Lam_dong,0,"Bac_la,Kho_van"
+DBSCL,37,9,Thu_Dong,,De_nhanh / Lam_dong,0,"Dao_on_la,Chay_bia_la"
+DBSH,37,9,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,38,9,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,38,9,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,39,9,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,39,9,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,40,10,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,40,10,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,41,10,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,41,10,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,42,10,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,42,10,Vu_Mua,,Tro_chin,0,"Bac_la,Kho_van,Lem_lep_hat"
+DBSCL,43,10,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,43,10,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,44,10,Thu_Dong,Dong_Xuan,Tro_chin / Ma,1,"Lem_lep_hat,Dao_on_co_bong,Chay_bia_la"
+DBSH,44,10,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,45,11,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,45,11,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,46,11,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,46,11,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,47,11,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,47,11,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,48,11,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,48,11,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,49,12,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,49,12,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,50,12,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,50,12,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,51,12,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,51,12,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua
+DBSCL,52,12,Dong_Xuan,,Ma / De_nhanh,0,Dao_on_la
+DBSH,52,12,Nghi_dong,,Cay_vu_dong / Lam_ai,0,Khong_trong_lua

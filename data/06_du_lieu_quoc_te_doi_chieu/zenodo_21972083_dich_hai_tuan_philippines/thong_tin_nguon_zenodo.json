@@ -1,0 +1,27 @@
+{
+  "ma_ban_ghi_zenodo": 21972083,
+  "ma_doi": "10.5281/zenodo.21972083",
+  "tieu_de": "A dataset of seven-year weekly rice pest surveillance, climate, and lunar-phase observations from Midsayap, Philippines.",
+  "ngay_cong_bo": "2026-08-17",
+  "tac_gia": [
+    {
+      "ho_ten": "Deleña, Reymark",
+      "don_vi": "Philippine Rice Research Institute - Midsayap Experimental Station",
+      "ma_orcid": "0000-0002-2951-4908"
+    },
+    {
+      "ho_ten": "Gina, Balleras",
+      "don_vi": "Philippine Rice Research Institute - Midsayap Experimental Station",
+      "ma_orcid": "0000-0003-0084-6287"
+    },
+    {
+      "ho_ten": "Christine, Flores",
+      "don_vi": "Philippine Rice Research Institute - Midsayap Experimental Station",
+      "ma_orcid": "0009-0000-5874-2910"
+    }
+  ],
+  "giay_phep": {
+    "ma_ban_ghi_zenodo": "cc-by-4.0"
+  },
+  "so_luong_tep": 15
+}

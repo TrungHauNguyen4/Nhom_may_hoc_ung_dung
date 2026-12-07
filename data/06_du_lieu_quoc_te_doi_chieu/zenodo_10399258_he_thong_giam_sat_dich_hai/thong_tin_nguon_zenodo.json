@@ -1,0 +1,44 @@
+{
+  "ma_ban_ghi_zenodo": 10399258,
+  "ma_doi": "10.5281/zenodo.10399258",
+  "tieu_de": "Digitalization of the Rice Pest Surveillance System in the Philippines",
+  "ngay_cong_bo": "2023-10-16",
+  "tac_gia": [
+    {
+      "ho_ten": "Duque, Ulysses",
+      "don_vi": "Department of Agriculture, Bureau of Plant Industry, Manila, Philippines"
+    },
+    {
+      "ho_ten": "Quilang, Eduardo Jimmy",
+      "don_vi": "Department of Agriculture, Philippine Rice Research Institute, Nueva Ecija, Philippines"
+    },
+    {
+      "ho_ten": "Castilla, Nancy",
+      "don_vi": "International Rice Research Institute"
+    },
+    {
+      "ho_ten": "Martin, Edwin",
+      "don_vi": "Department of Agriculture, Philippine Rice Research Institute, Nueva Ecija, Philippines"
+    },
+    {
+      "ho_ten": "Marquez, Leonardo",
+      "don_vi": "Department of Agriculture, Philippine Rice Research Institute, Nueva Ecija, Philippines"
+    },
+    {
+      "ho_ten": "Cuaterno, Wilma",
+      "don_vi": "Department of Agriculture, Bureau of Plant Industry, Manila, Philippines"
+    },
+    {
+      "ho_ten": "Magdaraog, Peter",
+      "don_vi": "Department of Agriculture, Bureau of Plant Industry, Manila, Philippines"
+    },
+    {
+      "ho_ten": "Laborte, Alice",
+      "don_vi": "International Rice Research Institute"
+    }
+  ],
+  "giay_phep": {
+    "ma_ban_ghi_zenodo": "cc-by-4.0"
+  },
+  "so_luong_tep": 1
+}

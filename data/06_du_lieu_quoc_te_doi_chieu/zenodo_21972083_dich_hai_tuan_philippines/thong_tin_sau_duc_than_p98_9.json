@@ -1,0 +1,19 @@
+{
+  "muc_dich": "Binary-label transparency; no model training performed",
+  "doi_tuong_dich_hai": "WSB",
+  "ma_phan_vi": "P98.9",
+  "gia_tri_phan_vi": 98.9,
+  "nguong_so_luong_ca_the": 249.8950000000001,
+  "quy_tac_so_sanh": "Pest_Count > Threshold_Count",
+  "mo_ta_nhan_0": "count does not exceed threshold",
+  "mo_ta_nhan_1": "count exceeds threshold",
+  "phuong_phap_chia_tap": "stratified_0.20",
+  "hat_giong_ngau_nhien": 42,
+  "tong_so_mau": 366,
+  "so_mau_huan_luyen": 292,
+  "so_mau_kiem_thu": 74,
+  "so_mau_nhan_0": 361,
+  "so_mau_nhan_1": 5,
+  "tep_nguon": "/content/drive/MyDrive/DATASETS/data_in_brief_binary_labels/weekly_lot_a_with_moon_dataset_2.csv",
+  "thoi_gian_tao_utc": "2026-08-28T03:06:24+00:00"
+}

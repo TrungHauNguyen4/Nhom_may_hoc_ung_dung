@@ -1,0 +1,5 @@
+﻿doi_tuong_dich_hai,ma_phan_vi,nguong_so_luong_ca_the,tap_du_lieu,nhan_nhi_phan,so_luong_mau
+RBB,P94.8,11401.279999999984,test,0,70
+RBB,P94.8,11401.279999999984,test,1,4
+RBB,P94.8,11401.279999999984,train,0,277
+RBB,P94.8,11401.279999999984,train,1,15
