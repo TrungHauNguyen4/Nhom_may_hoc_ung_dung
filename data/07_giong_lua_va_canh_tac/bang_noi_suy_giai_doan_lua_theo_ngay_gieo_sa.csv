@@ -1,0 +1,16 @@
+﻿nhom_thoi_gian_sinh_truong,tu_ngay_sau_sa_das,den_ngay_sau_sa_das,ma_giai_doan,ten_giai_doan,benh_nhay_cam_nhat
+NGAN_NGAY_DBSCL_90_98,1,14,Ma,Mạ (1-3 lá),Dao_on_la
+NGAN_NGAY_DBSCL_90_98,15,35,De_nhanh,Đẻ nhánh rộ,Dao_on_la;Bac_la
+NGAN_NGAY_DBSCL_90_98,36,54,Lam_dong,Đứng cái - Làm đòng,Dao_on_la;Bac_la;Kho_van
+NGAN_NGAY_DBSCL_90_98,55,68,Tro_bong,Thấp tho trỗ - Trỗ đều,Dao_on_co_bong;Lem_lep_hat;Bac_la;Kho_van
+NGAN_NGAY_DBSCL_90_98,69,98,Chin,Ngậm sữa - Chắc xanh - Chín,Lem_lep_hat;Kho_van;Dao_on_co_bong
+TRUNG_NGAY_100_115,1,18,Ma,Mạ - Hồi xanh,Dao_on_la
+TRUNG_NGAY_100_115,19,42,De_nhanh,Đẻ nhánh,Dao_on_la;Bac_la
+TRUNG_NGAY_100_115,43,65,Lam_dong,Đứng cái - Làm đòng,Bac_la;Kho_van;Dao_on_la
+TRUNG_NGAY_100_115,66,80,Tro_bong,Thấp tho trỗ - Trỗ đều,Dao_on_co_bong;Bac_la;Lem_lep_hat;Kho_van
+TRUNG_NGAY_100_115,81,115,Chin,Chín sữa - Thu hoạch,Lem_lep_hat;Kho_van;Bac_la
+DAI_NGAY_XUAN_DBSH_125_140,1,28,Ma,Mạ - Bén rễ hồi xanh,Dao_on_la
+DAI_NGAY_XUAN_DBSH_125_140,29,62,De_nhanh,Đẻ nhánh rộ (gặp mưa phùn nồm ẩm),Dao_on_la
+DAI_NGAY_XUAN_DBSH_125_140,63,90,Lam_dong,Đứng cái - Làm đòng,Dao_on_la;Kho_van
+DAI_NGAY_XUAN_DBSH_125_140,91,106,Tro_bong,Thấp tho trỗ - Trỗ bông,Dao_on_co_bong;Kho_van;Lem_lep_hat
+DAI_NGAY_XUAN_DBSH_125_140,107,140,Chin,Ngậm sữa - Chín,Dao_on_co_bong;Kho_van;Bac_la

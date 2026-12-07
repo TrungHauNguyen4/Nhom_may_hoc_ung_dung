@@ -2,7 +2,7 @@
 
 ## 1. Báo cáo Kiểm định Độ đầy đủ & Tính toàn vẹn Dữ liệu (Data Completeness Audit)
 
-Sau khi hoàn tất thu thập và chuẩn hóa sang tiếng Việt không dấu, toàn bộ 62 tệp dữ liệu trong `data/` đã được kiểm tra tự động về số dòng, kiểu dữ liệu và tỷ lệ khuyết thiếu (`Missing Values`):
+Sau khi hoàn tất thu thập, mở rộng kiến trúc 2 tầng và chuẩn hóa sang tiếng Việt không dấu, toàn bộ **9 phân hệ dữ liệu** trong `data/` (69 tệp bảng/JSON + 560 tệp ảnh JPEG) đã được kiểm tra tự động về số dòng, tính hợp lệ của tệp và tỷ lệ khuyết thiếu (`Missing Values`):
 
 | Phân hệ dữ liệu | Tổng số bản ghi | Số cột | Tỷ lệ đầy đủ (Non-Null) | Ghi chú kiểm định kỹ thuật |
 | :--- | :---: | :---: | :---: | :--- |
@@ -12,6 +12,9 @@ Sau khi hoàn tất thu thập và chuẩn hóa sang tiếng Việt không dấu
 | **Cùng kỳ năm trước (`so_sanh_cung_ky_theo_tinh/`)** | **2.166** *(361 × 6 tỉnh)* | 19 | **100,00%** | Đầy đủ từ tuần 1/2020 nhờ lớp đệm lịch sử năm 2019. |
 | **Nhãn tuần 6 tỉnh (`nhan_benh_lua_theo_tuan_6_tinh.csv`)** | **1.008** *(168 bản tin × 6)* | 17 | **100,00%** nhãn chính | 524 bản ghi có bệnh thực tế + 484 bản ghi `Khong_benh`; 786 dòng có dự báo bệnh tuần kế tiếp. |
 | **Sự kiện báo chí (`su_kien_benh_lua_tu_bao_chi_6_tinh.csv`)** | **38** | 12 | **100,00%** nhãn chính | Bổ sung các đợt dịch điểm nóng từ Báo Nông nghiệp & Cục BVTV. |
+| **Giống lúa & Canh tác (`07_giong_lua_va_canh_tac/`)** | **22 giống + 11 quy tắc + 15 mốc DAS** | 14 / 8 / 6 | **100,00%** | Đầy đủ thang nhiễm IRRI 1–9 cho 5 đối tượng dịch hại ở cả 22 giống chủ lực. |
+| **Ảnh bệnh lúa thực địa VN (`08_anh_benh_lua_tang_2/`)** | **560 ảnh JPEG** *(80 × 7 lớp)* | 10 *(bảng danh mục)* | **100,00%** *(0 ảnh hỏng)* | Dung lượng `110,33 MB`, chia sẵn `70% huan_luyen / 15% kiem_dinh / 15% kiem_thu`. |
+| **Cầu nối hợp nhất 2 tầng (`09_ket_hop_da_tang/`)** | **7 ánh xạ + 3 kịch bản kiểm thử** | 7 / 12 | **100,00%** | Kết nối trực tiếp `ma_lop_he_thong_chung` giữa mô hình Tabular (Tầng 1) và mô hình Ảnh (Tầng 2). |
 
 ---
 

@@ -1,6 +1,6 @@
 # MO TA CAU TRUC & TU DIEN DU LIEU DU AN DU DOAN BENH HAI LUA (DBSCL & DBSH)
 
-Toàn bộ dữ liệu trong thư mục `data/` được **phân tách độc lập tuyệt đối** theo 6 nhóm chuyên biệt (chưa gộp chung), đồng thời **100% tên thư mục, tên file, tên cột CSV và khóa JSON** đã được chuẩn hóa sang **tiếng Việt không dấu (`snake_case`)** giúp dễ đọc, dễ hiểu và thuận tiện khi nối bảng (`join/merge`) bằng các khóa chung (`ma_tinh`, `ma_vung`, `nam`, `tuan_trong_nam`, `ngay`).
+Toàn bộ dữ liệu trong thư mục `data/` được **phân tách độc lập tuyệt đối** theo **9 phân vùng chuyên biệt** phục vụ kiến trúc AI 2 tầng (Tầng 1: Dự báo sớm dạng bảng cấp vùng & thửa ruộng; Tầng 2: Chẩn đoán ảnh thực địa & Hợp nhất Bayes), đồng thời **100% tên thư mục, tên file, tên cột CSV và khóa JSON** đều chuẩn hóa sang **tiếng Việt không dấu (`snake_case`)**.
 
 ---
 
@@ -61,14 +61,36 @@ data/
 │       ├── nhan_benh_lua_theo_tuan_6_tinh.csv                   # 1.008 dòng (524 có bệnh + 484 Khong_benh), 17 cột
 │       └── su_kien_benh_lua_tu_bao_chi_6_tinh.csv               # 38 dòng, 12 cột
 │
-└── 06_du_lieu_quoc_te_doi_chieu/                                # NHÓM 6: BỘ DỮ LIỆU MỞ QUỐC TẾ ĐỐI CHIẾU
-    ├── zenodo_21972083_dich_hai_tuan_philippines/
-    │   ├── du_lieu_thoi_tiet_va_dich_hai_366_tuan.csv           # 366 dòng, 18 cột
-    │   ├── tat_ca_nhan_nhi_phan_366_tuan.csv                    # 366 dòng, 6 cột
-    │   ├── bang_tom_tat_nguong_phan_loai.csv                    # 4 dòng, 7 cột
-    │   └── nhan_nhi_phan_*, tom_tat_lop_*, thong_tin_*.json
-    ├── zenodo_10399258_he_thong_giam_sat_dich_hai/
-    └── zenodo_7000146_thoi_tiet_va_dich_hai_bangladesh/
+├── 06_du_lieu_quoc_te_doi_chieu/                                # NHÓM 6: BỘ DỮ LIỆU MỞ QUỐC TẾ ĐỐI CHIẾU
+│   ├── zenodo_21972083_dich_hai_tuan_philippines/
+│   │   ├── du_lieu_thoi_tiet_va_dich_hai_366_tuan.csv           # 366 dòng, 18 cột
+│   │   ├── tat_ca_nhan_nhi_phan_366_tuan.csv                    # 366 dòng, 6 cột
+│   │   ├── bang_tom_tat_nguong_phan_loai.csv                    # 4 dòng, 7 cột
+│   │   └── nhan_nhi_phan_*, tom_tat_lop_*, thong_tin_*.json
+│   ├── zenodo_10399258_he_thong_giam_sat_dich_hai/
+│   └── zenodo_7000146_thoi_tiet_va_dich_hai_bangladesh/
+│
+├── 07_giong_lua_va_canh_tac/                                    # NHÓM 7: GIỐNG LÚA & CANH TÁC CẤP THỬA RUỘNG (MỞ RỘNG TẦNG 1)
+│   ├── danh_muc_22_giong_lua_chu_luc_vn.csv                     # 22 dòng, 14 cột (thang nhiễm IRRI 1–9 & gen kháng)
+│   ├── quy_tac_he_so_rui_ro_canh_tac.csv                        # 11 dòng, 8 cột (mật độ sạ, đạm N, nước, thuốc BVTV)
+│   └── bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv         # 15 dòng, 6 cột (tính giai đoạn chính xác theo DAS)
+│
+├── 08_anh_benh_lua_tang_2/                                      # NHÓM 8: ẢNH BỆNH LÚA THỰC ĐỊA VIỆT NAM (TẦNG 2 - CV)
+│   ├── danh_muc_anh_benh_lua_tang_2.csv                         # 560 dòng, 10 cột (kèm chia tập 70/15/15)
+│   ├── thong_tin_bo_anh_tang_2.json                             # Thống kê 560 ảnh cục bộ (110,33 MB) / 37.978 ảnh kho gốc
+│   └── anh_thuc_dia_theo_lop/                                   # 7 thư mục lớp cân bằng (80 ảnh JPG/lớp)
+│       ├── dao_on/
+│       ├── bac_la/
+│       ├── kho_van/
+│       ├── dom_nau/
+│       ├── vang_lun_virus/
+│       ├── thieu_dinh_duong_npk/
+│       └── la_khoe/
+│
+└── 09_ket_hop_da_tang/                                          # NHÓM 9: CẦU NỐI & CÔNG THỨC HỢP NHẤT XÁC SUẤT 2 TẦNG
+    ├── bang_anh_xa_nhan_tang_1_va_tang_2.csv                    # 7 dòng, 7 cột
+    ├── cau_hinh_cong_thuc_ket_hop_2_tang.json                   # Trọng số & công thức Log-Linear Bayesian Late Fusion
+    └── bang_kiem_thu_ket_hop_xac_suat_2_tang.csv                # 3 kịch bản kiểm thử khử nhầm lẫn thực tế
 ```
 
 ---
@@ -121,3 +143,14 @@ data/
 * `du_bao_benh_tuan_toi_theo_vung`: Các bệnh được dự báo nguy cơ tăng trong tuần kế tiếp tại vùng Bắc Bộ / Nam Bộ.
 * `sau_hai_di_kem`: Sâu hại xuất hiện đồng thời (`Ray_nau`, `Sau_cuon_la`...).
 * `dien_tich_nhiem_ca_nuoc_ha`, `duong_dan_nguon`, `trich_doan_bang_chung`.
+
+### 2.7. `07_giong_lua_va_canh_tac/` (Mở rộng Tầng 1 cấp thửa ruộng)
+* **`danh_muc_22_giong_lua_chu_luc_vn.csv`:** `ma_giong_lua`, `ten_giong_lua`, `vung_trong_chinh`, `nhom_phan_loai`, `tg_sinh_truong_dbscl_ngay`, `tg_sinh_truong_dbsh_xuan_ngay`, `tg_sinh_truong_dbsh_mua_ngay`, `cap_nhiem_dao_on_irri_1_9`, `cap_nhiem_bac_la_irri_1_9`, `cap_nhiem_kho_van_irri_1_9`, `cap_nhiem_lem_lep_hat_irri_1_9`, `cap_nhiem_ray_nau_irri_1_9`, `gen_khang_ghi_nhan`, `ghi_chu_dich_te_dong_ruong`.
+* **`quy_tac_he_so_rui_ro_canh_tac.csv`:** `nhom_yeu_to`, `ma_muc_do`, `mo_ta_nguong`, `he_so_dao_on`, `he_so_bac_la`, `he_so_kho_van`, `he_so_lem_lep_hat`, `co_che_sinh_hoc`.
+* **`bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv`:** `nhom_thoi_gian_sinh_truong`, `tu_ngay_sau_sa_das`, `den_ngay_sau_sa_das`, `ma_giai_doan`, `ten_giai_doan`, `benh_nhay_cam_nhat`.
+
+### 2.8. `08_anh_benh_lua_tang_2/danh_muc_anh_benh_lua_tang_2.csv` (Tầng 2 – Computer Vision)
+* `ma_anh`, `duong_dan_tuong_doi`, `thu_muc_lop_anh` (`dao_on`, `bac_la`, `kho_van`, `dom_nau`, `vang_lun_virus`, `thieu_dinh_duong_npk`, `la_khoe`), `ma_lop_he_thong_chung`, `nhan_goc_dataset`, `chieu_rong_px`, `chieu_cao_px`, `dung_luong_byte`, `tap_chia_goi_y` (`huan_luyen`, `kiem_dinh`, `kiem_thu`), `nguon_goc_anh`.
+
+### 2.9. `09_ket_hop_da_tang/bang_anh_xa_nhan_tang_1_va_tang_2.csv` (Cầu nối 2 tầng)
+* `ma_lop_he_thong_chung`, `ma_nhan_tang_1_bang`, `ma_thu_muc_anh_tang_2`, `ten_benh_tieng_viet`, `bo_phan_chup_anh_chuan`, `lop_anh_de_nham_lan`, `cach_tang_1_khu_nham_lan`.

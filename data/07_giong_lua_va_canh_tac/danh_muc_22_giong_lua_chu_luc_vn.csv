@@ -1,0 +1,23 @@
+﻿ma_giong_lua,ten_giong_lua,vung_trong_chinh,nhom_phan_loai,tg_sinh_truong_dbscl_ngay,tg_sinh_truong_dbsh_xuan_ngay,tg_sinh_truong_dbsh_mua_ngay,cap_nhiem_dao_on_irri_1_9,cap_nhiem_bac_la_irri_1_9,cap_nhiem_kho_van_irri_1_9,cap_nhiem_lem_lep_hat_irri_1_9,cap_nhiem_ray_nau_irri_1_9,gen_khang_ghi_nhan,ghi_chu_dich_te_dong_ruong
+DAI_THOM_8,Đài Thơm 8,Ca_hai_vung,Lua_thom_chat_luong_cao,93,128,103,4,4,5,5,5,Chong_chiu_kha,Diện tích lớn nhất ĐBSCL; nhiễm đạo ôn cổ bông và cháy bìa lá mức trung bình nếu bón thừa đạm vụ Đông Xuân/Hè Thu.
+OM5451,OM5451,DBSCL,Chat_luong_cao_xuat_khau,92,,,5,5,5,5,5,Trung_binh_kha,Phổ biến vùng Đồng Tháp Mười & Tứ giác Long Xuyên; hơi nhiễm đạo ôn và rầy nâu khi sạ dày.
+OM18,OM18,DBSCL,Lua_thom_chiu_man,97,,,3,5,5,4,5,Khang_dao_on_kha_chiu_man_4_phan_nghin,"Rất phổ biến tại Kiên Giang, An Giang, Đồng Tháp; kháng đạo ôn khá (cấp 2-3), chú ý cháy bìa lá khi mưa bão."
+ST25,ST25,Ca_hai_vung,Lua_thom_dac_san,105,118,105,2,3,4,4,4,Khang_dao_on_cap_2_than_cung,Thích hợp vùng lúa-tôm ven biển Kiên Giang và đất phèn nhẹ; kháng đạo ôn và bạc lá tốt.
+ST24,ST24,DBSCL,Lua_thom_dac_san,103,,,3,3,4,4,4,Khang_dao_on_chiu_phen_man,"Cứng cây, kháng đạo ôn và cháy bìa lá khá tốt ở vùng ven biển ĐBSCL."
+JASMINE_85,Jasmine 85,DBSCL,Lua_thom_xuat_khau,96,,,7,7,6,6,7,Man_cam_nhieu_benh,"Giống chuẩn mẫn cảm: rất dễ bùng phát đạo ôn lá, đạo ôn cổ bông và cháy bìa lá khi sương mù/mưa ẩm."
+IR50404,IR50404,DBSCL,Lua_thuong_che_bien,88,,,8,6,7,6,8,Thoai_hoa_tinh_khang,Giống cực ngắn ngày nhưng nhiễm rất nặng đạo ôn và rầy nâu; ngành nông nghiệp khuyến cáo hạn chế diện tích.
+NANG_HOA_9,Nàng Hoa 9,DBSCL,Lua_thom_chat_luong_cao,97,,,3,6,5,5,6,Khang_dao_on_kha,Kháng đạo ôn khá tốt nhưng hơi nhiễm cháy bìa lá trong vụ Hè Thu và Thu Đông mưa nhiều.
+OM4900,OM4900,DBSCL,Lua_thom_chat_luong_cao,98,,,5,6,5,6,4,Chong_chiu_ray_kha,Dễ nhiễm lem lép hạt và cháy bìa lá nếu trỗ bông gặp mưa dầm vụ Hè Thu / Thu Đông.
+OM380,OM380,DBSCL,Nang_suat_cao,90,,,4,5,5,5,5,Trung_binh_kha,"Giống ngắn ngày thích hợp né lũ vùng đầu nguồn An Giang, Đồng Tháp; nhiễm nhẹ đạo ôn và bạc lá."
+DS1,DS1 (ĐS1 - Japonica),Ca_hai_vung,Lua_hat_tron_Japonica,100,135,110,6,4,4,4,4,Chiu_lanh_khang_bac_la_kha,"Trồng nhiều tại Kiên Giang (Hòn Đất, Giang Thành) và miền Bắc; cần ngừa kỹ đạo ôn cổ bông."
+BAC_THOM_7,Bắc Thơm số 7 (nguyên bản),DBSH,Lua_thom_truyen_thong,,132,108,6,9,6,5,7,Khong_co_gen_khang_bac_la,"Rất phổ biến tại Nam Định, Thái Bình, Hải Dương; cực kỳ mẫn cảm bệnh bạc lá (cấp 8-9) sau mưa bão vụ Mùa."
+BAC_THOM_7_KBL,Bắc Thơm 7 kháng bạc lá (BT7-KBL),DBSH,Lua_thom_cai_tien_gen,,130,106,5,2,5,5,6,Quy_tu_gen_Xa4_xa5_Xa21,"Kháng rất cao với bạc lá vụ Mùa vùng ven biển Nam Định, Thái Bình; vẫn cần theo dõi đạo ôn vụ Xuân."
+TBR225,TBR225 (nguyên bản),DBSH,Chat_luong_cao_nang_suat,98,125,106,7,7,6,5,5,Nhiem_dao_on_va_bac_la,"Giống chủ lực tại Thái Bình, Hải Dương, Nam Định; thường xuyên nằm trong danh sách cảnh báo đạo ôn cổ bông vụ Xuân."
+TBR225_KBL,TBR225 cải tiến (mang gen kháng bạc lá),DBSH,Chat_luong_cao_cai_tien_gen,98,125,106,6,2,5,5,5,Gen_Xa7_khang_bac_la,"Kháng bạc lá rất tốt trong vụ Mùa mưa bão, nhưng vẫn mẫn cảm vừa với đạo ôn vụ Chiêm Xuân."
+BC15,BC15 (nguyên bản),DBSH,Nang_suat_cao,,134,112,8,6,6,5,5,Man_cam_cao_dao_on,Tiềm năng năng suất rất cao tại Thái Bình nhưng cực mẫn cảm đạo ôn lá & cổ bông (cấp 7-8) khi trời nồm ẩm.
+BC15_02_KDO,BC15-02 (mang gen kháng đạo ôn),DBSH,Nang_suat_cao_cai_tien_gen,,133,112,2,5,5,5,5,Gen_Pita_khang_dao_on,Giảm thiểu mạnh nguy cơ cháy đạo ôn vụ Xuân tại ĐBSH so với BC15 nguyên bản.
+KHANG_DAN_18,Khang Dân 18 (KD18),DBSH,Lua_thuong_che_bien,,136,107,6,6,6,5,7,Nhiem_vua_nhieu_benh,"Phổ biến ở Hải Dương và trung du Bắc Bộ; nhiễm vừa đạo ôn, khô vằn và nhiễm rầy."
+THIEN_UU_8,Thiên Ưu 8,DBSH,Chat_luong_kha_thich_ung_rong,,127,103,6,6,5,5,5,Trung_binh,Cứng cây nhưng vẫn nhiễm đạo ôn cổ bông vụ Xuân và bạc lá vụ Mùa nếu bón thúc đạm muộn.
+J02,J02 (Japonica),DBSH,Lua_hat_tron_Japonica,,138,112,6,4,5,4,4,Chiu_ret_tot_nhiem_dao_on,Chịu rét cực tốt vụ Xuân miền Bắc nhưng thường được Khuyến nông cảnh báo phòng đạo ôn lá và cổ bông.
+VNR20,VNR20,DBSH,Nang_suat_chat_luong,,127,103,4,4,4,4,4,Thap_cay_chong_do_chong_benh_kha,"Thân lùn chống đổ tốt trong mùa mưa bão ĐBSH, chống chịu khá với đạo ôn và bạc lá."
+NEP_CAI_HOA_VANG,Nếp cái hoa vàng / Nếp thơm,DBSH,Lua_nep_dac_san,,,145,7,6,6,6,6,Man_cam_dao_on_va_sau_duc_than,"Đặc sản Kinh Môn (Hải Dương), Thái Bình, Nam Định vụ Mùa; rất mẫn cảm đạo ôn cổ bông."

@@ -2,11 +2,13 @@
 
 ## 1. Mục tiêu & Bài toán Kỹ thuật Dữ liệu (Data Engineering Scope)
 
-Dự án hướng tới xây dựng **Hệ thống Học máy Dự báo sớm (Early Warning System) nguy cơ bùng phát bệnh hại lúa** tại hai vùng trọng điểm lương thực lớn nhất Việt Nam:
+Dự án hướng tới xây dựng **Hệ thống AI Đa tầng (2-Stage Multimodal System): Dự báo sớm nguy cơ cấp vùng/thửa ruộng kết hợp Chẩn đoán xác nhận bằng ảnh thực địa** tại hai vùng trọng điểm lương thực lớn nhất Việt Nam:
 * **Đồng bằng sông Cửu Long (`DBSCL`):** Kiên Giang, An Giang, Đồng Tháp *(Khí hậu nhiệt đới gió mùa cận xích đạo, thâm canh 3 vụ lúa/năm)*.
 * **Đồng bằng sông Hồng (`DBSH`):** Thái Bình, Nam Định, Hải Dương *(Khí hậu nhiệt đới gió mùa có mùa đông lạnh và mưa phùn nồm ẩm đầu xuân, canh tác 2 vụ lúa/năm)*.
 
-Khác với bài toán phân loại ảnh lá bệnh (Computer Vision – chỉ phát hiện khi triệu chứng đã xuất hiện), bài toán dự báo sớm trên dữ liệu dạng bảng (Tabular Time-Series) đòi hỏi kết hợp **5 chiều thông tin không đồng nhất** (vị trí sinh thái, chuỗi khí tượng – đất theo ngày/giờ, lịch thời vụ nông học, biến trễ cùng kỳ năm trước và văn bản phi cấu trúc thông báo dịch hại hàng tuần).
+Hệ thống tích hợp **2 tầng mô hình bổ trợ lẫn nhau**:
+* **Tầng 1 (Dự báo Sớm – Tabular Time-Series + Nông học cấp thửa ruộng):** Kết hợp vị trí sinh thái, chuỗi khí tượng – đất theo ngày/giờ, lịch mùa vụ, biến trễ cùng kỳ năm trước, nhãn dịch hại tuần cùng **đặc tính kháng bệnh của 22 giống lúa chủ lực (thang IRRI 1–9) và kỹ thuật canh tác** để dự báo sớm nguy cơ trước 7–14 ngày.
+* **Tầng 2 (Chẩn đoán Hiện trường – Computer Vision + Hợp nhất Bayes):** Sử dụng bộ dữ liệu ảnh bệnh lúa & rối loạn dinh dưỡng thu thập thực địa tại Việt Nam kết hợp xác suất tiên nghiệm từ Tầng 1 (*Log-Linear Bayesian Late Fusion*) để chốt kết luận chính xác tại thửa ruộng.
 
 Bộ tài liệu kỹ thuật này ghi lại toàn bộ quá trình **thẩm định nguồn, phát hiện và xử lý sai số thực nghiệm, thiết kế pipeline thu thập tự động, bóc tách văn bản (NLP Regex) và chuẩn hóa cấu trúc dữ liệu** đã thực hiện.
 
@@ -14,15 +16,16 @@ Bộ tài liệu kỹ thuật này ghi lại toàn bộ quá trình **thẩm đ�
 
 ## 2. Danh mục Bộ Tài liệu Kỹ thuật
 
-Bộ tài liệu kỹ thuật được chia thành **5 chuyên đề độc lập** trong thư mục `tai_lieu_ky_thuat/`:
+Bộ tài liệu kỹ thuật được chia thành **6 chuyên đề độc lập** trong thư mục `tai_lieu_ky_thuat/`:
 
 | Mã tài liệu | Tên tệp | Nội dung kỹ thuật trọng tâm |
 | :---: | :--- | :--- |
-| **00** | `00_tong_quan_kien_truc_va_quy_trinh_du_lieu.md` | Kiến trúc tổng thể, sơ đồ luồng dữ liệu (Data Pipeline), triết lý lưu trữ phân tách và quy ước đặt tên chuẩn hóa. |
+| **00** | `00_tong_quan_kien_truc_va_quy_trinh_du_lieu.md` | Kiến trúc tổng thể 2 tầng, sơ đồ luồng dữ liệu (Data Pipeline), triết lý lưu trữ phân tách và quy ước đặt tên chuẩn hóa. |
 | **01** | `01_tham_dinh_toa_do_khong_gian_va_dia_gioi_2025.md` | Phân tích lỗi tọa độ đô thị/mép biển, lỗi trùng ô lưới khí tượng ERA5 và quy tắc ánh xạ 64 huyện sau sáp nhập tỉnh 2025. |
 | **02** | `02_ky_thuat_thu_thap_khi_tuong_va_bien_tre_cung_ky.md` | Kỹ thuật gọi API Open-Meteo & NASA POWER, tính giờ ướt lá ban đêm từ chuỗi `hourly`, xử lý Cold-Start Lag và cửa sổ trượt `W±1`. |
 | **03** | `03_ky_thuat_khai_thac_nguon_va_boc_tach_nhan_benh.md` | Quá trình lọc link chết, khai thác API ẩn của VFA, cào đa kênh (PPD, Báo Nông nghiệp, Khuyến nông), thuật toán Regex bóc tách nhãn bệnh và chống thiên lệch báo chí. |
 | **04** | `04_kiem_dinh_chat_luong_va_huong_dan_ghep_noi_ml.md` | Thống kê kiểm định chất lượng (Data QA), phân tích tương phản dịch tễ Bắc – Nam và hướng dẫn ghép nối (`join`) chống rò rỉ dữ liệu (`Data Leakage`). |
+| **05** | `05_kien_truc_2_tang_ket_hop_du_bao_va_chan_doan_anh.md` | Thiết kế Kiến trúc AI 2 tầng: Cá thể hóa Tầng 1 (22 giống lúa + canh tác + DAS), Bộ ảnh thực địa Tầng 2 (7 lớp bệnh & N-P-K) và Công thức hợp nhất Bayes. |
 
 ---
 
@@ -51,6 +54,14 @@ flowchart TD
         F1 -->|"NLP Regex Parser<br/>(Mục II Thực nhiễm & Mục III Dự báo)"| D5[("05_nhan_dich_hai_lua/<br/>1.008 dòng tuần-tỉnh (524 bệnh / 484 an toàn)<br/>38 sự kiện báo chí bổ sung")]
         E4["Zenodo REST API<br/>(Records 21972083, 10399258, 7000146)"] --> D6[("06_du_lieu_quoc_te_doi_chieu/<br/>366 tuần giám sát Philippines")]
     end
+
+    subgraph S4["Giai đoạn 4: Cá thể hóa Thửa ruộng (Tầng 1) & Chẩn đoán Ảnh (Tầng 2)"]
+        G1["Đặc tính 22 Giống lúa VN (IRRI 1-9)<br/>+ Hệ số Canh tác & DAS"] --> D7[("07_giong_lua_va_canh_tac/<br/>3 bảng chuẩn nông học")]
+        G2["HuggingFace Apache-2.0<br/>(Ảnh đồng ruộng Việt Nam)"] --> D8[("08_anh_benh_lua_tang_2/<br/>560 ảnh thực địa cân bằng 7 lớp")]
+        D5 --> D9[("09_ket_hop_da_tang/<br/>Hợp nhất Xác suất Bayes 2 Tầng")]
+        D7 --> D9
+        D8 --> D9
+    end
 ```
 
 ---
@@ -63,7 +74,7 @@ Một sai lầm phổ biến trong các dự án Học máy là gộp cứng (`m
 2. **Cứng hóa cửa sổ đặc trưng (Fixed Windowing):** Mô hình cây quyết định (XGBoost/LightGBM) có thể cần trung bình trượt `7 ngày`, `10 ngày` hoặc `14 ngày` trước ngày báo cáo; nếu gộp cứng theo một cửa sổ cố định từ đầu sẽ mất khả năng thử nghiệm đặc trưng (Feature Experimentation).
 3. **Trộn lẫn mức độ tin cậy của nhãn:** Nhãn từ *Bản tin định kỳ hàng tuần cấp Quốc gia* có tính hệ thống (cho phép suy luận nhãn `Khong_benh`), trong khi nhãn từ *Bài báo thời sự* chỉ phản ánh điểm nóng dịch (chỉ dùng làm nhãn dương bổ trợ, không được suy luận nhãn âm).
 
-Do đó, kho dữ liệu được chia thành **6 thư mục độc lập** (`01_vi_tri_dia_ly` đến `06_du_lieu_quoc_te_doi_chieu`), và bên trong nhóm thời tiết/cùng kỳ tiếp tục tách thành **6 file riêng cho 6 tỉnh**.
+Do đó, kho dữ liệu được chia thành **9 thư mục độc lập** (`01_vi_tri_dia_ly` đến `09_ket_hop_da_tang`), và bên trong nhóm thời tiết/cùng kỳ tiếp tục tách thành **6 file riêng cho 6 tỉnh**, nhóm ảnh Tầng 2 tách thành **7 thư mục lớp bệnh riêng**.
 
 ### 4.2. Quy ước Chuẩn hóa Định danh Tiếng Việt Không dấu (`snake_case`)
 * **Mã hóa ký tự (Encoding):** Toàn bộ tệp CSV sử dụng chuẩn **`UTF-8 with BOM` (`utf-8-sig`)** để đảm bảo hiển thị đúng tiếng Việt trên cả Python (`pandas`/`csv`), R và Microsoft Excel trên Windows mà không bị lỗi font.
@@ -84,4 +95,7 @@ Do đó, kho dữ liệu được chia thành **6 thư mục độc lập** (`01
 | **Nhóm 4: Chuỗi tuần & Cùng kỳ** | `data/04_du_lieu_cung_ky_nam_truoc/` | 12 CSV | **2.478 dòng** tổng hợp tuần + **2.166 dòng** đối chiếu cùng kỳ cửa sổ 3 tuần |
 | **Nhóm 5: Nhãn dịch hại VN** | `data/05_nhan_dich_hai_lua/` | 6 CSV, 3 JSON, 4 PDF/DOC | **1.008 dòng** nhãn tuần-tỉnh + **38 sự kiện** báo chí + **289 văn bản/bài báo gốc** |
 | **Nhóm 6: Đối chiếu quốc tế** | `data/06_du_lieu_quoc_te_doi_chieu/` | 11 CSV, 7 JSON, 2 PDF | **366 tuần** quan trắc thực địa Philippines + tài liệu Bangladesh |
-| **Tổng cộng** | `data/` + `scripts/` | **62 tệp data + 4 script** | **> 40.000 bản ghi dữ liệu có cấu trúc** |
+| **Nhóm 7: Giống lúa & Canh tác (Tầng 1+)** | `data/07_giong_lua_va_canh_tac/` | 3 CSV | **22 giống lúa** chủ lực VN (thang IRRI 1–9) + 11 hệ số canh tác + 15 mốc DAS |
+| **Nhóm 8: Ảnh bệnh lúa VN (Tầng 2)** | `data/08_anh_benh_lua_tang_2/` | 560 JPG, 1 CSV, 1 JSON | **560 ảnh thực địa** cân bằng 7 lớp (80 ảnh/lớp, mở rộng tới 37.978 ảnh) |
+| **Nhóm 9: Hợp nhất 2 Tầng** | `data/09_ket_hop_da_tang/` | 2 CSV, 1 JSON | Bảng ánh xạ nhãn Tầng 1 $\leftrightarrow$ Tầng 2 + Công thức & kịch bản kiểm thử Bayes |
+| **Tổng cộng** | `data/` + `scripts/` | **69 tệp bảng/JSON + 560 ảnh + 7 script** | **> 40.000 dòng dữ liệu bảng + 560 ảnh thực địa Việt Nam** |
