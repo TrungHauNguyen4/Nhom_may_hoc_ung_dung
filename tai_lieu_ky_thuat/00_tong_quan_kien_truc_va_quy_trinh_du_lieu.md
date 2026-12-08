@@ -98,4 +98,5 @@ Do đó, kho dữ liệu được chia thành **9 thư mục độc lập** (`01
 | **Nhóm 7: Giống lúa & Canh tác (Tầng 1+)** | `data/07_giong_lua_va_canh_tac/` | 3 CSV | **22 giống lúa** chủ lực VN (thang IRRI 1–9) + 11 hệ số canh tác + 15 mốc DAS |
 | **Nhóm 8: Ảnh bệnh lúa VN (Tầng 2)** | `data/08_anh_benh_lua_tang_2/` | 560 JPG, 1 CSV, 1 JSON | **560 ảnh thực địa** cân bằng 7 lớp (80 ảnh/lớp, mở rộng tới 37.978 ảnh) |
 | **Nhóm 9: Hợp nhất 2 Tầng** | `data/09_ket_hop_da_tang/` | 2 CSV, 1 JSON | Bảng ánh xạ nhãn Tầng 1 $\leftrightarrow$ Tầng 2 + Công thức & kịch bản kiểm thử Bayes |
-| **Tổng cộng** | `data/` + `scripts/` | **69 tệp bảng/JSON + 560 ảnh + 7 script** | **> 40.000 dòng dữ liệu bảng + 560 ảnh thực địa Việt Nam** |
+| **Nhóm 10: Gói tổng hợp thô Giữa kỳ** | `data/10_bo_du_lieu_tong_hop_giua_ky/` | 2 CSV, 1 MD | **Bảng 1 (`1.046 dòng × 80 cột`)** + **Bảng 2 (`560 dòng × 31 cột`)** chưa làm sạch để thực hành code tiền xử lý |
+| **Tổng cộng** | `data/` + `scripts/` | **71 tệp bảng/JSON + 560 ảnh + 8 script** | **Đầy đủ cả kho dữ liệu nguồn phân tách lẫn gói tổng hợp thô Giữa kỳ** |

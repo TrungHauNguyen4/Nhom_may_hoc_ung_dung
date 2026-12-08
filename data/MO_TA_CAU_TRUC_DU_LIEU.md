@@ -91,6 +91,11 @@ data/
     ├── bang_anh_xa_nhan_tang_1_va_tang_2.csv                    # 7 dòng, 7 cột
     ├── cau_hinh_cong_thuc_ket_hop_2_tang.json                   # Trọng số & công thức Log-Linear Bayesian Late Fusion
     └── bang_kiem_thu_ket_hop_xac_suat_2_tang.csv                # 3 kịch bản kiểm thử khử nhầm lẫn thực tế
+
+10_bo_du_lieu_tong_hop_giua_ky/                                  # NHÓM 10: BỘ DỮ LIỆU TỔNG HỢP THÔ (CHƯA LÀM SẠCH) NỘP GIỮA KỲ
+    ├── bang_1_tong_hop_khi_tuong_nong_hoc_dich_hai_tho.csv      # 1.046 dòng × 80 cột (gộp nguyên trạng Tầng 1 từ các nguồn)
+    ├── bang_2_tong_hop_metadata_va_thong_so_anh_tang_2_tho.csv  # 560 dòng × 31 cột (metadata + thông số màu/kích thước ảnh thô)
+    └── MO_TA_BO_DU_LIEU_THO_GIUA_KY.md                          # Đặc tả cột & checklist 8 bước làm sạch bằng code
 ```
 
 ---
