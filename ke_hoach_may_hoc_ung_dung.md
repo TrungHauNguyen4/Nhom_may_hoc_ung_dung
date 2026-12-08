@@ -1,16 +1,16 @@
 # KẾ HOẠCH TỔNG HỢP DỮ LIỆU: HỆ THỐNG DỰ ĐOÁN BỆNH HẠI LÚA TẠI ĐBSCL VÀ ĐBSH
 
-## 1. Chủ đề dự án
-**Xây dựng hệ thống Học máy (Machine Learning) dự đoán nguy cơ phát sinh bệnh hại trên cây lúa theo vùng sinh thái tại Việt Nam (Tập trung vào Đồng bằng sông Cửu Long và Đồng bằng sông Hồng).**
+## 1. Chủ đề dự án (Tên đề tài chuẩn hóa)
+**Xây dựng hệ thống Học máy dự báo sớm nguy cơ phát sinh bệnh hại lúa dựa trên dữ liệu khí tượng – mùa vụ và đặc tính thửa ruộng tại Việt Nam (Tập trung vào Đồng bằng sông Cửu Long và Đồng bằng sông Hồng).**
 
 ---
 
 ## 2. Ý tưởng & Phạm vi bài toán
 
-### 2.1. Ý tưởng cốt lõi: Kiến trúc AI Đa tầng (2-Stage Multimodal Pipeline)
-Để vừa **dự báo sớm trước khi phát bệnh**, vừa **chẩn đoán xác nhận chính xác tới từng thửa ruộng (>95%)**, hệ thống kết hợp **2 tầng bổ trợ lẫn nhau**:
-*   **Tầng 1 – Dự báo Nguy cơ Sớm cấp Vùng & Thửa ruộng (Tabular ML + Nông học):** Dựa trên **vị trí vùng/tỉnh, thời điểm mùa vụ, chuỗi thời tiết – môi trường 7–14 ngày, dữ liệu cùng kỳ năm trước**, kết hợp **đặc tính kháng bệnh của giống lúa (thang IRRI 1–9), ngày gieo sạ thực tế (DAS) và kỹ thuật canh tác (mật độ sạ, mức đạm, nước, lịch phun thuốc)** để cảnh báo sớm xác suất bùng phát dịch (*Đạo ôn, Bạc lá/Cháy bìa lá, Khô vằn, Lem lép hạt*) và nhắc nông dân đi thăm đồng đúng thời điểm.
-*   **Tầng 2 – Xác nhận Chẩn đoán tại Ruộng (Computer Vision + Hợp nhất Bayes):** Khi có ảnh chụp cận cảnh lá/bẹ/bông lúa ngoài ruộng, mô hình thị giác máy tính phân tích triệu chứng thực địa và hợp nhất xác suất hậu nghiệm (*Log-Linear Bayesian Late Fusion*) với Tầng 1, giúp khử hoàn toàn nhầm lẫn giữa các triệu chứng giống nhau (như *Đạo ôn* vs *Đốm nâu / Thiếu Kali*; *Bạc lá vi khuẩn* vs *Khô đầu lá sinh lý*).
+### 2.1. Ý tưởng cốt lõi: Dự báo Sớm trên Dữ liệu Bảng (Tabular Early Warning)
+Thay vì chỉ nhận diện bệnh khi cây lúa đã xuất hiện triệu chứng nặng trên lá, hệ thống tập trung sâu vào **1 mô hình Học máy Dạng bảng Dự báo Sớm (Early Warning System)**:
+*   **Đầu vào:** Người dùng nhập **Vị trí (Tỉnh/Huyện) + Thời gian (Ngày/Tuần) + Các chỉ số thời tiết – môi trường** *(hoặc hệ thống tự kéo 7–14 ngày gần nhất từ Open-Meteo API)* kèm **thông tin thửa ruộng (Giống lúa, Ngày gieo sạ, kỹ thuật canh tác)**.
+*   **Đầu ra:** Hệ thống tính đúng giai đoạn sinh trưởng từ ngày gieo sạ (`DAS`) và trả về **xác suất nguy cơ (`0% – 100%`) của từng loại bệnh chủ lực** (*Đạo ôn, Bạc lá/Cháy bìa lá, Khô vằn, Lem lép hạt*) đối chứng với trạng thái *Không bệnh* để cảnh báo sớm trước khi dịch bùng phát.
 
 ### 2.2. Phạm vi địa lý (2 vùng lúa trọng điểm – 6 vùng tỉnh đại diện)
 Việc chọn 2 vùng lúa lớn nhất Việt Nam tạo ra sự tương phản rõ rệt về khí hậu (nhiệt đới gió mùa cận xích đạo ở miền Nam vs. nhiệt đới gió mùa có mùa đông lạnh ở miền Bắc) và cơ cấu mùa vụ, giúp bộ dữ liệu có tính phân tách đặc trưng rất tốt cho mô hình ML:
@@ -18,15 +18,14 @@ Việc chọn 2 vùng lúa lớn nhất Việt Nam tạo ra sự tương phản 
 *   **Vùng 2 – Đồng bằng sông Hồng (ĐBSH):** Thái Bình, Nam Định, Hải Dương.
 
 ### 2.3. Phạm vi tài liệu này
-Tài liệu này định danh và chuẩn hóa **8 nhóm dữ liệu độc lập + 1 tầng hợp nhất xác suất** phục vụ trọn vẹn kiến trúc 2 tầng:
+Tài liệu này định danh và chuẩn hóa **7 nhóm dữ liệu nguồn độc lập + 1 gói dữ liệu bảng thống nhất** phục vụ trọn vẹn bài toán Dự báo sớm:
 1. Vị trí địa lý của vùng chuyên canh lúa & Quy ước ánh xạ hành chính.
-2. Thời tiết, Chỉ số môi trường & Ngưỡng sinh học phát sinh bệnh.
+2. Thời tiết, Chỉ số môi trường (7–14 ngày) & Ngưỡng sinh học phát sinh bệnh.
 3. Thời gian mùa vụ & Giai đoạn sinh trưởng trong năm.
 4. Dữ liệu các mùa vụ cùng kỳ năm trước (Lag Data).
 5. Nhãn dịch hại/bệnh lúa thực tế theo từng tỉnh (từ các nguồn đã kiểm chứng hoạt động).
 6. Bộ dữ liệu mở quốc tế đối chiếu chuỗi thời gian.
-7. Đặc tính kháng bệnh của 22 Giống lúa chủ lực Việt Nam & Hệ số rủi ro kỹ thuật canh tác cấp thửa ruộng (Mở rộng Tầng 1).
-8. Bộ dữ liệu Ảnh bệnh lúa & thiếu hụt dinh dưỡng thực địa tại Việt Nam (Tầng 2 – Computer Vision) kèm Cầu nối hợp nhất đa tầng.
+7. Đặc tính kháng bệnh của 22 Giống lúa chủ lực Việt Nam, Nội suy giai đoạn theo Ngày gieo sạ (DAS) & Hệ số rủi ro kỹ thuật canh tác.
 
 ---
 
@@ -205,8 +204,7 @@ Toàn bộ dữ liệu thô và dữ liệu bóc tách đã được thu thập 
 4.  **`04_du_lieu_cung_ky_nam_truoc/so_sanh_cung_ky_theo_tinh/<ma_tinh>_cung_ky_nam_truoc_2020_2026.csv`**: Chuỗi đối chiếu cùng kỳ năm trước theo cửa sổ trượt 3 tuần cho từng tỉnh.
 5.  **`05_nhan_dich_hai_lua/bang_nhan_benh_da_boc_tach/nhan_benh_lua_theo_tuan_6_tinh.csv`**: Trích xuất từ 168 bản tin tuần chính thức (`1.008 dòng` gồm **524 bản ghi có bệnh** và **484 bản ghi `Khong_benh`**), kèm `su_kien_benh_lua_tu_bao_chi_6_tinh.csv` và toàn bộ văn bản gốc lưu riêng tại `nguon_thu_thap_goc/`.
 6.  **`06_du_lieu_quoc_te_doi_chieu/`**: Các bộ dữ liệu mở quốc tế từ Zenodo đã Việt hóa tên file và tên cột để đối chiếu độc lập.
-7.  **`07_giong_lua_va_canh_tac/` (Cá thể hóa Tầng 1 cấp thửa ruộng)**: Gồm `danh_muc_22_giong_lua_chu_luc_vn.csv` (thang nhiễm IRRI 1–9 cho Đạo ôn, Bạc lá, Khô vằn, Lem lép hạt, Rầy nâu của 22 giống lúa phổ biến ĐBSCL & ĐBSH), `quy_tac_he_so_rui_ro_canh_tac.csv` (mật độ sạ, đạm N, nước, thuốc BVTV) và `bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv`.
-8.  **`08_anh_benh_lua_tang_2/` (Chẩn đoán hiện trường Tầng 2)**: Bộ chuẩn cân bằng **560 ảnh thực địa ruộng lúa Việt Nam** (`80 ảnh/lớp × 7 lớp`: `dao_on`, `bac_la`, `kho_van`, `dom_nau`, `vang_lun_virus`, `thieu_dinh_duong_npk`, `la_khoe` từ kho mở `Apache-2.0` `minhhungg/rice-disease-dataset`, có thể mở rộng tới 37.978 ảnh) kèm `danh_muc_anh_benh_lua_tang_2.csv`.
-9.  **`09_ket_hop_da_tang/` (Hợp nhất Xác suất 2 Tầng)**: Gồm `bang_anh_xa_nhan_tang_1_va_tang_2.csv`, `cau_hinh_cong_thuc_ket_hop_2_tang.json` (*Log-Linear Bayesian Late Fusion*) và `bang_kiem_thu_ket_hop_xac_suat_2_tang.csv`.
+7.  **`07_giong_lua_va_canh_tac/` (Cá thể hóa dự báo cấp thửa ruộng)**: Gồm `danh_muc_22_giong_lua_chu_luc_vn.csv` (thang nhiễm IRRI 1–9 cho Đạo ôn, Bạc lá, Khô vằn, Lem lép hạt, Rầy nâu của 22 giống lúa phổ biến ĐBSCL & ĐBSH), `bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv` (suy ra giai đoạn lúa từ ngày gieo sạ `DAS`) và `quy_tac_he_so_rui_ro_canh_tac.csv`.
+8.  **`08_bo_du_lieu_tong_hop_giua_ky/` (File bảng thống nhất nộp Giữa kỳ)**: Chứa tệp duy nhất `bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv` (`1.046 dòng × 86 cột` tổng hợp nguyên trạng chưa làm sạch từ toàn bộ các nguồn trên), đi kèm từ điển giải thích chi tiết 86 cột tiếng Việt có dấu.
 
-Với đầy đủ 9 phân vùng dữ liệu tách biệt trên, dự án đã hoàn thiện trọn vẹn nguyên liệu cho cả **nhánh Học máy dạng bảng (Dự báo sớm Tầng 1)**, **nhánh Thị giác máy tính (Chẩn đoán ảnh Tầng 2)** và **cơ chế hợp nhất đa phương thức**.
+Với cấu trúc 8 phân vùng dữ liệu bảng gọn nhẹ và nhất quán trên, dự án tập trung 100% chiều sâu vào quy trình làm sạch dữ liệu bằng code, trích xuất đặc trưng thời tiết – nông học và huấn luyện mô hình Học máy Dự báo sớm.
