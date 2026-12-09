@@ -75,10 +75,16 @@ data/
 │   ├── quy_tac_he_so_rui_ro_canh_tac.csv                        # 11 dòng, 8 cột (mật độ sạ, đạm N, nước, thuốc BVTV)
 │   └── bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv         # 15 dòng, 6 cột (suy giai đoạn chính xác theo DAS)
 │
-└── 08_bo_du_lieu_tong_hop_giua_ky/                              # NHÓM 8: BỘ DỮ LIỆU BẢNG THỐNG NHẤT DẠNG THÔ NỘP GIỮA KỲ
-    ├── bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv              # 1.046 dòng × 86 cột (tổng hợp nguyên trạng chưa làm sạch)
-    ├── MO_TA_BO_DU_LIEU_THO_GIUA_KY.md                          # Đặc tả cấu trúc & checklist 7 bước làm sạch bằng code
-    └── GIAI_THICH_CHI_TIET_CAC_COT_TIENG_VIET.md                # Từ điển giải thích 86 cột bằng tiếng Việt có dấu
+├── 08_bo_du_lieu_tong_hop_giua_ky/                              # NHÓM 8: BỘ DỮ LIỆU BẢNG THỐNG NHẤT DẠNG THÔ NỘP GIỮA KỲ
+│   ├── bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv              # 1.046 dòng × 86 cột (tổng hợp nguyên trạng chưa làm sạch)
+│   ├── MO_TA_BO_DU_LIEU_THO_GIUA_KY.md                          # Đặc tả cấu trúc & checklist 7 bước làm sạch bằng code
+│   └── GIAI_THICH_CHI_TIET_CAC_COT_TIENG_VIET.md                # Từ điển giải thích 86 cột bằng tiếng Việt có dấu
+│
+└── 09_du_lieu_sach_huan_luyen/                                  # NHÓM 9: DỮ LIỆU SẠCH SẴN SÀNG HUẤN LUYỆN (XUẤT TỪ NOTEBOOK P1)
+    ├── du_lieu_sach_day_du.csv                                  # 921 dòng × 48 cột sạch (0% ô trống, đã lọc Nghi_dong & trùng lặp)
+    ├── X_train.csv / X_test.csv                                 # 743 dòng Train / 178 dòng Test (82 cột đã One-Hot Encoding)
+    ├── X_train_scaled.csv / X_test_scaled.csv                   # Bản đã chuẩn hóa StandardScaler (fit trên Train)
+    └── y_train.csv / y_test.csv                                 # Nhãn 5 lớp chuẩn (0..4)
 ```
 
 ---

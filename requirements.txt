@@ -1,0 +1,26 @@
+# ==============================================================================
+# DANH SACH THU VIEN CAN CAI DAT CHO DU AN DU BAO SOM BENH HAI LUA
+# Cach cai dat dong bo cho thanh vien nhom: pip install -r requirements.txt
+# ==============================================================================
+
+# 1. Nhom thu vien cot loi cho Lam sach, EDA & Chuan bi du lieu (Notebook P1)
+numpy>=1.26.0          # Tinh toan mang va xu ly so hoc
+pandas>=2.2.0          # Doc/ghi CSV, loc, dien khuyet, xu ly bang du lieu
+matplotlib>=3.8.0      # Ve bieu do co ban (Histogram, Boxplot, Scatter)
+seaborn>=0.13.0        # Ve bieu do thong ke nang cao (Heatmap, KDE, Pairplot)
+scikit-learn>=1.4.0    # Chuan hoa thang do (StandardScaler), ma hoa nhan (LabelEncoder) & chia tap
+jupyter>=1.0.0         # Moi truong chay file .ipynb
+ipykernel>=6.29.0      # Kernel Python de chay Notebook trong VS Code / JupyterLab
+
+# 2. Nhom thu vien Thu thap du lieu tu API & Web (scripts/01..04)
+requests>=2.31.0       # Goi API Open-Meteo, NASA POWER, Zenodo, VFA
+beautifulsoup4>=4.12.0 # Boc tach noi dung HTML tu cac trang tin nong nghiep
+lxml>=5.1.0            # Bo phan tich cu phap HTML/XML toc do cao cho BeautifulSoup
+
+# 3. Nhom thu vien cho Giai doan Huan luyen mo hinh & Demo tiep theo (bo comment khi dung)
+# xgboost>=2.0.0         # Mo hinh Gradient Boosting manh me cho du lieu bang
+# lightgbm>=4.3.0        # Mo hinh LightGBM huan luyen nhanh, ho tro tot du lieu bang
+# catboost>=1.2.0        # Mo hinh CatBoost xu ly tot cac bien phan loai (tinh, mua vu, giong)
+# imbalanced-learn>=0.12.0 # Xu ly mat can bang lop (SMOTE / RandomOverSampler)
+# joblib>=1.3.0          # Luu va nap lai mo hinh da huan luyen (.joblib)
+# streamlit>=1.32.0      # Dung giao dien web demo truc quan cho du an
