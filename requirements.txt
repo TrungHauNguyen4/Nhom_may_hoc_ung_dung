@@ -8,7 +8,8 @@ numpy>=1.26.0          # Tinh toan mang va xu ly so hoc
 pandas>=2.2.0          # Doc/ghi CSV, loc, dien khuyet, xu ly bang du lieu
 matplotlib>=3.8.0      # Ve bieu do co ban (Histogram, Boxplot, Scatter)
 seaborn>=0.13.0        # Ve bieu do thong ke nang cao (Heatmap, KDE, Pairplot)
-scikit-learn>=1.4.0    # Chuan hoa thang do (StandardScaler), ma hoa nhan (LabelEncoder) & chia tap
+scikit-learn>=1.4.0    # Pipeline, ColumnTransformer, OneHotEncoder, StandardScaler, VarianceThreshold
+joblib>=1.3.0          # Luu va nap lai Pipeline tien xu ly & mo hinh (.joblib)
 jupyter>=1.0.0         # Moi truong chay file .ipynb
 ipykernel>=6.29.0      # Kernel Python de chay Notebook trong VS Code / JupyterLab
 
@@ -22,5 +23,4 @@ lxml>=5.1.0            # Bo phan tich cu phap HTML/XML toc do cao cho BeautifulS
 # lightgbm>=4.3.0        # Mo hinh LightGBM huan luyen nhanh, ho tro tot du lieu bang
 # catboost>=1.2.0        # Mo hinh CatBoost xu ly tot cac bien phan loai (tinh, mua vu, giong)
 # imbalanced-learn>=0.12.0 # Xu ly mat can bang lop (SMOTE / RandomOverSampler)
-# joblib>=1.3.0          # Luu va nap lai mo hinh da huan luyen (.joblib)
 # streamlit>=1.32.0      # Dung giao dien web demo truc quan cho du an

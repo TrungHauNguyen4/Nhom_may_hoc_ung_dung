@@ -1,13 +1,19 @@
 # -*- coding: utf-8 -*-
 """
 Script 01: Khởi tạo dữ liệu Nhóm 1 (Tọa độ vùng lúa & Ánh xạ hành chính),
-Bảng ngưỡng bệnh học tham chiếu (Nhóm 2 Reference) và Nhóm 3 (Lịch mùa vụ & Giai đoạn sinh trưởng).
-Tất cả được lưu tách biệt hoàn toàn theo từng thư mục chuyên biệt.
+Bảng ngưỡng bệnh học tham chiếu (Nhóm 2 Reference) và Nhóm 3 (Lịch mùa vụ & 5 Giai đoạn sinh trưởng chuẩn).
+Cập nhật theo DanhGia_ThamDinh.md (Q2, R1a, R1b, R1c, Mục 5.1):
+  - Chuẩn hóa trực tiếp cột `giai_doan_chuan` trên `quy_tac_lich_mua_vu_52_tuan.csv` về đúng 5 giai đoạn:
+    {'Ma', 'De_nhanh', 'Lam_dong', 'Tro', 'Chin'} (riêng tuần không trồng lúa ĐBSH giữ 'Nghi_dong' để lọc).
+  - Khoảng liên tiếp theo (ma_vung, mua_vu_chinh) có số tuần lẻ -> tuần chính giữa gán vào nửa đầu ((L + 1) // 2).
 """
 import csv
 from pathlib import Path
 
-BASE_DIR = Path(r"d:\Nhóm_máy_học_ứng_dụng\data")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = PROJECT_ROOT / "data"
+
+VALID_5_STAGES = {"Ma", "De_nhanh", "Lam_dong", "Tro", "Chin"}
 
 
 def write_csv(path: Path, fieldnames: list, rows: list):
@@ -16,7 +22,7 @@ def write_csv(path: Path, fieldnames: list, rows: list):
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"[OK] Wrote {len(rows)} rows -> {path}")
+    print(f"[OK] Wrote {len(rows):>3} rows -> {path}")
 
 
 def build_geospatial():
@@ -106,7 +112,6 @@ def build_geospatial():
         provinces,
     )
 
-    # Bảng ánh xạ huyện trồng lúa -> Tỉnh định danh gốc (phục vụ lọc bản tin trước & sau sáp nhập 2025)
     district_map_spec = [
         ("kien_giang", "Kiên Giang", "DBSCL", "Tỉnh An Giang (mới)", [
             "Tân Hiệp", "Giồng Riềng", "Hòn Đất", "Châu Thành (KG)", "Gò Quao",
@@ -139,12 +144,12 @@ def build_geospatial():
         for d in dists:
             clean_kw = d.split(" (")[0].replace("TP. ", "")
             district_rows.append({
-                "district_name": d,
-                "search_keyword": clean_kw,
+                "ten_huyen": d,
+                "tu_khoa_tim_kiem": clean_kw,
                 "ma_tinh": pid,
-                "original_province_name": pname,
+                "ten_tinh_goc": pname,
                 "ma_vung": reg,
-                "post_2025_province_name": post2025,
+                "ten_tinh_sau_2025": post2025,
             })
     write_csv(
         BASE_DIR / "01_vi_tri_dia_ly" / "anh_xa_64_huyen_truoc_sau_sap_nhap_2025.csv",
@@ -156,69 +161,69 @@ def build_geospatial():
 def build_biological_thresholds():
     thresholds = [
         {
-            "disease_code": "Dao_on_la",
-            "disease_name_vi": "Đạo ôn lá",
-            "pathogen": "Pyricularia oryzae (nấm)",
-            "vulnerable_stages": "Mạ, Đẻ nhánh, Đứng cái",
-            "opt_temp_min_c": 20.0,
-            "opt_temp_max_c": 28.0,
-            "min_rh_pct": 90.0,
-            "min_night_wetness_hours": 8,
-            "diurnal_temp_range_trigger_c": 8.0,
-            "wind_rain_trigger": "Sương mù dày sáng sớm, trời âm u ít nắng, mưa phùn",
-            "high_risk_seasons": "Dong_Xuan (ĐBSCL), Chiem_Xuan (ĐBSH)",
+            "ma_benh": "Dao_on_la",
+            "ten_benh": "Đạo ôn lá",
+            "tac_nhan_gay_benh": "Pyricularia oryzae (nấm)",
+            "giai_doan_lua_man_cam": "Mạ, Đẻ nhánh, Đứng cái",
+            "nhiet_do_toi_uu_tu_c": 20.0,
+            "nhiet_do_toi_uu_den_c": 28.0,
+            "do_am_toi_thieu_phan_tram": 90.0,
+            "so_gio_uot_la_dem_toi_thieu": 8,
+            "nguong_bien_do_nhiet_ngay_dem_c": 8.0,
+            "dieu_kien_mua_gio_kich_hoat": "Sương mù dày sáng sớm, trời âm u ít nắng, mưa phùn",
+            "mua_vu_nguy_co_cao": "Dong_Xuan (ĐBSCL), Chiem_Xuan (ĐBSH)",
         },
         {
-            "disease_code": "Dao_on_co_bong",
-            "disease_name_vi": "Đạo ôn cổ bông",
-            "pathogen": "Pyricularia oryzae (nấm)",
-            "vulnerable_stages": "Làm đòng, Thấp tho trỗ, Trỗ bông",
-            "opt_temp_min_c": 20.0,
-            "opt_temp_max_c": 28.0,
-            "min_rh_pct": 90.0,
-            "min_night_wetness_hours": 9,
-            "diurnal_temp_range_trigger_c": 8.0,
-            "wind_rain_trigger": "Mưa phùn hoặc mưa nhỏ kéo dài đúng kỳ lúa trỗ, thiếu bức xạ mặt trời",
-            "high_risk_seasons": "Dong_Xuan, Thu_Dong (ĐBSCL), Chiem_Xuan (ĐBSH)",
+            "ma_benh": "Dao_on_co_bong",
+            "ten_benh": "Đạo ôn cổ bông",
+            "tac_nhan_gay_benh": "Pyricularia oryzae (nấm)",
+            "giai_doan_lua_man_cam": "Làm đòng, Thấp tho trỗ, Trỗ bông",
+            "nhiet_do_toi_uu_tu_c": 20.0,
+            "nhiet_do_toi_uu_den_c": 28.0,
+            "do_am_toi_thieu_phan_tram": 90.0,
+            "so_gio_uot_la_dem_toi_thieu": 9,
+            "nguong_bien_do_nhiet_ngay_dem_c": 8.0,
+            "dieu_kien_mua_gio_kich_hoat": "Mưa phùn hoặc mưa nhỏ kéo dài đúng kỳ lúa trỗ, thiếu bức xạ mặt trời",
+            "mua_vu_nguy_co_cao": "Dong_Xuan, Thu_Dong (ĐBSCL), Chiem_Xuan (ĐBSH)",
         },
         {
-            "disease_code": "Bac_la",
-            "disease_name_vi": "Bạc lá / Cháy bìa lá",
-            "pathogen": "Xanthomonas oryzae pv. oryzae (vi khuẩn)",
-            "vulnerable_stages": "Cuối đẻ nhánh, Làm đòng, Trỗ - Chín sữa",
-            "opt_temp_min_c": 26.0,
-            "opt_temp_max_c": 32.0,
-            "min_rh_pct": 85.0,
-            "min_night_wetness_hours": 6,
-            "diurnal_temp_range_trigger_c": 5.0,
-            "wind_rain_trigger": "Mưa giông lớn kèm gió mạnh/bão (>25 km/h) làm xước rách chóp và mép lá",
-            "high_risk_seasons": "He_Thu, Thu_Dong (ĐBSCL), Vu_Mua (ĐBSH)",
+            "ma_benh": "Bac_la",
+            "ten_benh": "Bạc lá / Cháy bìa lá",
+            "tac_nhan_gay_benh": "Xanthomonas oryzae pv. oryzae (vi khuẩn)",
+            "giai_doan_lua_man_cam": "Cuối đẻ nhánh, Làm đòng, Trỗ - Chín sữa",
+            "nhiet_do_toi_uu_tu_c": 26.0,
+            "nhiet_do_toi_uu_den_c": 32.0,
+            "do_am_toi_thieu_phan_tram": 85.0,
+            "so_gio_uot_la_dem_toi_thieu": 6,
+            "nguong_bien_do_nhiet_ngay_dem_c": 5.0,
+            "dieu_kien_mua_gio_kich_hoat": "Mưa giông lớn kèm gió mạnh/bão (>25 km/h) làm xước rách chóp và mép lá",
+            "mua_vu_nguy_co_cao": "He_Thu, Thu_Dong (ĐBSCL), Vu_Mua (ĐBSH)",
         },
         {
-            "disease_code": "Kho_van",
-            "disease_name_vi": "Khô vằn",
-            "pathogen": "Rhizoctonia solani (nấm)",
-            "vulnerable_stages": "Đứng cái, Làm đòng, Trỗ - Chín",
-            "opt_temp_min_c": 28.0,
-            "opt_temp_max_c": 34.0,
-            "min_rh_pct": 85.0,
-            "min_night_wetness_hours": 6,
-            "diurnal_temp_range_trigger_c": 5.0,
-            "wind_rain_trigger": "Nắng nóng xen kẽ mưa rào, ẩm độ tiểu khí hậu gốc lúa cao trên ruộng sạ dày/thừa đạm",
-            "high_risk_seasons": "He_Thu (ĐBSCL), Vu_Mua (ĐBSH)",
+            "ma_benh": "Kho_van",
+            "ten_benh": "Khô vằn",
+            "tac_nhan_gay_benh": "Rhizoctonia solani (nấm)",
+            "giai_doan_lua_man_cam": "Đứng cái, Làm đòng, Trỗ - Chín",
+            "nhiet_do_toi_uu_tu_c": 28.0,
+            "nhiet_do_toi_uu_den_c": 34.0,
+            "do_am_toi_thieu_phan_tram": 85.0,
+            "so_gio_uot_la_dem_toi_thieu": 6,
+            "nguong_bien_do_nhiet_ngay_dem_c": 5.0,
+            "dieu_kien_mua_gio_kich_hoat": "Nắng nóng xen kẽ mưa rào, ẩm độ tiểu khí hậu gốc lúa cao trên ruộng sạ dày/thừa đạm",
+            "mua_vu_nguy_co_cao": "He_Thu (ĐBSCL), Vu_Mua (ĐBSH)",
         },
         {
-            "disease_code": "Lem_lep_hat",
-            "disease_name_vi": "Lem lép hạt",
-            "pathogen": "Tổ hợp nấm (Bipolaris, Fusarium, Curvularia...) & vi khuẩn (Burkholderia glumae)",
-            "vulnerable_stages": "Trỗ bông, Ngậm sữa, Chắc xanh",
-            "opt_temp_min_c": 25.0,
-            "opt_temp_max_c": 32.0,
-            "min_rh_pct": 88.0,
-            "min_night_wetness_hours": 7,
-            "diurnal_temp_range_trigger_c": 6.0,
-            "wind_rain_trigger": "Mưa dầm liên tục nhiều ngày, gió mạnh và ít nắng đúng giai đoạn lúa phơi màu - trỗ",
-            "high_risk_seasons": "He_Thu, Thu_Dong (ĐBSCL), Vu_Mua (ĐBSH)",
+            "ma_benh": "Lem_lep_hat",
+            "ten_benh": "Lem lép hạt",
+            "tac_nhan_gay_benh": "Tổ hợp nấm (Bipolaris, Fusarium, Curvularia...) & vi khuẩn (Burkholderia glumae)",
+            "giai_doan_lua_man_cam": "Trỗ bông, Ngậm sữa, Chắc xanh",
+            "nhiet_do_toi_uu_tu_c": 25.0,
+            "nhiet_do_toi_uu_den_c": 32.0,
+            "do_am_toi_thieu_phan_tram": 88.0,
+            "so_gio_uot_la_dem_toi_thieu": 7,
+            "nguong_bien_do_nhiet_ngay_dem_c": 6.0,
+            "dieu_kien_mua_gio_kich_hoat": "Mưa dầm liên tục nhiều ngày, gió mạnh và ít nắng đúng giai đoạn lúa phơi màu - trỗ",
+            "mua_vu_nguy_co_cao": "He_Thu, Thu_Dong (ĐBSCL), Vu_Mua (ĐBSH)",
         },
     ]
     write_csv(
@@ -228,25 +233,102 @@ def build_biological_thresholds():
     )
 
 
+def standardize_calendar_stages(rules: list[dict]) -> list[dict]:
+    """
+    Áp dụng quy tắc Q2, R1a, R1b, R1c và Mục 5.1 trên bảng 52 tuần theo từng (ma_vung, mua_vu_chinh):
+      1. Nếu la_giai_doan_chuyen_vu == 1 -> lấy giai đoạn của vụ chính (vế trước dấu '/').
+      2. Ánh xạ 1-1 (R1c):
+           - 'Ma / Hoi_xanh' -> 'Ma'
+           - 'Lam_dat_Gieo_ma' -> 'Ma'
+           - 'Thu_hoach' -> 'Chin'
+           - 'Cay_vu_dong / Lam_ai' (Nghi_dong) -> 'Nghi_dong'
+      3. Khoảng liên tiếp theo (ma_vung, mua_vu_chinh) cho các nhãn kép ('Tro_chin', 'De_nhanh / Lam_dong', 'Ma / De_nhanh'):
+           - Chia nửa đầu = giai đoạn trước, nửa sau = giai đoạn sau.
+           - Nếu số tuần L là số lẻ, tuần chính giữa gán vào nửa đầu: mid = (L + 1) // 2.
+    """
+    SPLIT_MAP = {
+        "Tro_chin": ("Tro", "Chin"),
+        "De_nhanh / Lam_dong": ("De_nhanh", "Lam_dong"),
+        "Ma / De_nhanh": ("Ma", "De_nhanh"),
+    }
+    DIRECT_MAP = {
+        "Ma": "Ma",
+        "De_nhanh": "De_nhanh",
+        "Lam_dong": "Lam_dong",
+        "Ma / Hoi_xanh": "Ma",
+        "Lam_dat_Gieo_ma": "Ma",
+        "Thu_hoach": "Chin",
+        "Cay_vu_dong / Lam_ai": "Nghi_dong",
+    }
+
+    for reg in ("DBSCL", "DBSH"):
+        reg_rows = sorted(
+            [r for r in rules if r["ma_vung"] == reg],
+            key=lambda x: int(x["tuan_trong_nam"]),
+        )
+        # Bước A: Xác định base_stage sau khi tách vụ chính ở tuần chuyển vụ
+        base_stages = []
+        for r in reg_rows:
+            raw_stg = r["giai_doan_sinh_truong_pho_bien"].strip()
+            if r["mua_vu_chinh"] == "Nghi_dong":
+                base = "Cay_vu_dong / Lam_ai"
+            elif int(r["la_giai_doan_chuyen_vu"]) == 1 and "/" in raw_stg:
+                base = raw_stg.split("/")[0].strip()
+            else:
+                base = raw_stg
+            base_stages.append(base)
+
+        # Bước B: Gom các khoảng liên tiếp cùng (mua_vu_chinh, base_stage)
+        n = len(reg_rows)
+        i = 0
+        while i < n:
+            j = i + 1
+            while (
+                j < n
+                and reg_rows[j]["mua_vu_chinh"] == reg_rows[i]["mua_vu_chinh"]
+                and base_stages[j] == base_stages[i]
+            ):
+                j += 1
+            block_len = j - i
+            b_stg = base_stages[i]
+            if b_stg in DIRECT_MAP:
+                for k in range(i, j):
+                    reg_rows[k]["giai_doan_chuan"] = DIRECT_MAP[b_stg]
+            elif b_stg in SPLIT_MAP:
+                first_stg, second_stg = SPLIT_MAP[b_stg]
+                mid = (block_len + 1) // 2  # Khoảng lẻ -> tuần giữa thuộc nửa đầu
+                for offset, k in enumerate(range(i, j)):
+                    reg_rows[k]["giai_doan_chuan"] = first_stg if offset < mid else second_stg
+            else:
+                raise ValueError(f"Giai đoạn lịch mùa vụ chưa có quy tắc ánh xạ: {b_stg}")
+            i = j
+
+    # Kiểm tra ràng buộc bắt buộc (Q2)
+    active_stages = {r["giai_doan_chuan"] for r in rules if r["mua_vu_chinh"] != "Nghi_dong"}
+    assert active_stages == VALID_5_STAGES, f"Lỗi chuẩn hóa 5 giai đoạn: {active_stages}"
+    return rules
+
+
 def build_crop_calendar():
     stages_ref = [
-        {"ma_vung": "DBSCL", "stage_code": "Ma", "stage_name_vi": "Mạ", "days_after_sowing_range": "1-15 NSS", "main_disease_risk": "Bọ trĩ, Ốc bươu vàng, Đạo ôn lá sớm"},
-        {"ma_vung": "DBSCL", "stage_code": "De_nhanh", "stage_name_vi": "Đẻ nhánh", "days_after_sowing_range": "16-38 NSS", "main_disease_risk": "Đạo ôn lá, Sâu cuốn lá nhỏ"},
-        {"ma_vung": "DBSCL", "stage_code": "Lam_dong", "stage_name_vi": "Đứng cái - Làm đòng", "days_after_sowing_range": "39-58 NSS", "main_disease_risk": "Đạo ôn lá, Cháy bìa lá (Bạc lá), Khô vằn"},
-        {"ma_vung": "DBSCL", "stage_code": "Tro_chin", "stage_name_vi": "Trỗ bông - Chín", "days_after_sowing_range": "59-95 NSS", "main_disease_risk": "Đạo ôn cổ bông, Lem lép hạt, Cháy bìa lá, Khô vằn"},
-        {"ma_vung": "DBSH", "stage_code": "Ma", "stage_name_vi": "Mạ - Hồi xanh", "days_after_sowing_range": "1-25 NSC", "main_disease_risk": "Nghẹt rễ sinh lý (vụ Xuân), Ốc bươu vàng"},
-        {"ma_vung": "DBSH", "stage_code": "De_nhanh", "stage_name_vi": "Đẻ nhánh", "days_after_sowing_range": "26-55 NSC (Xuân) / 20-40 NSC (Mùa)", "main_disease_risk": "Đạo ôn lá (vụ Xuân), Sâu cuốn lá"},
-        {"ma_vung": "DBSH", "stage_code": "Lam_dong", "stage_name_vi": "Đứng cái - Làm đòng", "days_after_sowing_range": "56-85 NSC (Xuân) / 41-65 NSC (Mùa)", "main_disease_risk": "Đạo ôn lá, Khô vằn, Bạc lá vi khuẩn (sau mưa bão)"},
-        {"ma_vung": "DBSH", "stage_code": "Tro_chin", "stage_name_vi": "Trỗ bông - Chín", "days_after_sowing_range": "86-125 NSC (Xuân) / 66-105 NSC (Mùa)", "main_disease_risk": "Đạo ôn cổ bông (vụ Xuân), Bạc lá, Khô vằn, Lem lép hạt"},
+        {"ma_vung": "DBSCL", "ma_giai_doan": "Ma", "ten_giai_doan": "Mạ", "so_ngay_sau_gieo_cay": "1-15 NSS", "benh_hai_chinh": "Bọ trĩ, Ốc bươu vàng, Đạo ôn lá sớm"},
+        {"ma_vung": "DBSCL", "ma_giai_doan": "De_nhanh", "ten_giai_doan": "Đẻ nhánh", "so_ngay_sau_gieo_cay": "16-38 NSS", "benh_hai_chinh": "Đạo ôn lá, Sâu cuốn lá nhỏ"},
+        {"ma_vung": "DBSCL", "ma_giai_doan": "Lam_dong", "ten_giai_doan": "Đứng cái - Làm đòng", "so_ngay_sau_gieo_cay": "39-58 NSS", "benh_hai_chinh": "Đạo ôn lá, Cháy bìa lá (Bạc lá), Khô vằn"},
+        {"ma_vung": "DBSCL", "ma_giai_doan": "Tro", "ten_giai_doan": "Thấp tho trỗ - Trỗ đều", "so_ngay_sau_gieo_cay": "59-72 NSS", "benh_hai_chinh": "Đạo ôn cổ bông, Lem lép hạt, Cháy bìa lá"},
+        {"ma_vung": "DBSCL", "ma_giai_doan": "Chin", "ten_giai_doan": "Ngậm sữa - Chắc xanh - Chín", "so_ngay_sau_gieo_cay": "73-95 NSS", "benh_hai_chinh": "Lem lép hạt, Khô vằn, Đạo ôn cổ bông"},
+        {"ma_vung": "DBSH", "ma_giai_doan": "Ma", "ten_giai_doan": "Mạ - Hồi xanh", "so_ngay_sau_gieo_cay": "1-25 NSC", "benh_hai_chinh": "Nghẹt rễ sinh lý (vụ Xuân), Đạo ôn lá sớm"},
+        {"ma_vung": "DBSH", "ma_giai_doan": "De_nhanh", "ten_giai_doan": "Đẻ nhánh", "so_ngay_sau_gieo_cay": "26-55 NSC (Xuân) / 20-40 NSC (Mùa)", "benh_hai_chinh": "Đạo ôn lá (vụ Xuân), Sâu cuốn lá"},
+        {"ma_vung": "DBSH", "ma_giai_doan": "Lam_dong", "ten_giai_doan": "Đứng cái - Làm đòng", "so_ngay_sau_gieo_cay": "56-85 NSC (Xuân) / 41-65 NSC (Mùa)", "benh_hai_chinh": "Đạo ôn lá, Khô vằn, Bạc lá vi khuẩn (sau mưa bão)"},
+        {"ma_vung": "DBSH", "ma_giai_doan": "Tro", "ten_giai_doan": "Thấp tho trỗ - Trỗ bông", "so_ngay_sau_gieo_cay": "86-105 NSC (Xuân) / 66-82 NSC (Mùa)", "benh_hai_chinh": "Đạo ôn cổ bông (vụ Xuân), Bạc lá, Lem lép hạt"},
+        {"ma_vung": "DBSH", "ma_giai_doan": "Chin", "ten_giai_doan": "Ngậm sữa - Chín", "so_ngay_sau_gieo_cay": "106-130 NSC (Xuân) / 83-105 NSC (Mùa)", "benh_hai_chinh": "Khô vằn, Bạc lá, Lem lép hạt"},
     ]
     write_csv(
-        BASE_DIR / "03_lich_mua_vu" / "growth_stages_tham_chieu_sinh_hoc.csv",
+        BASE_DIR / "03_lich_mua_vu" / "giai_doan_sinh_truong_cay_lua.csv",
         list(stages_ref[0].keys()),
         stages_ref,
     )
 
     rules = []
-    # Quy đổi 52 tuần cho ĐBSCL và ĐBSH
     for w in range(1, 53):
         approx_month = min(12, (w - 1) * 12 // 52 + 1)
         # ĐBSCL
@@ -271,13 +353,14 @@ def build_crop_calendar():
 
         rules.append({
             "ma_vung": "DBSCL",
-            "week_of_year": w,
-            "approx_month": approx_month,
-            "primary_season": s_primary,
-            "overlapping_season": s_overlap,
-            "typical_growth_stage": stg,
-            "is_transition_overlap": trans,
-            "key_disease_risks": risks,
+            "tuan_trong_nam": w,
+            "thang_uoc_tinh": approx_month,
+            "mua_vu_chinh": s_primary,
+            "mua_vu_goi_dau": s_overlap,
+            "giai_doan_sinh_truong_pho_bien": stg,
+            "giai_doan_chuan": "",
+            "la_giai_doan_chuyen_vu": trans,
+            "nhom_benh_nguy_co_chinh": risks,
         })
 
         # ĐBSH
@@ -304,15 +387,17 @@ def build_crop_calendar():
 
         rules.append({
             "ma_vung": "DBSH",
-            "week_of_year": w,
-            "approx_month": approx_month,
-            "primary_season": n_primary,
-            "overlapping_season": n_overlap,
-            "typical_growth_stage": n_stg,
-            "is_transition_overlap": n_trans,
-            "key_disease_risks": n_risks,
+            "tuan_trong_nam": w,
+            "thang_uoc_tinh": approx_month,
+            "mua_vu_chinh": n_primary,
+            "mua_vu_goi_dau": n_overlap,
+            "giai_doan_sinh_truong_pho_bien": n_stg,
+            "giai_doan_chuan": "",
+            "la_giai_doan_chuyen_vu": n_trans,
+            "nhom_benh_nguy_co_chinh": n_risks,
         })
 
+    standardize_calendar_stages(rules)
     write_csv(
         BASE_DIR / "03_lich_mua_vu" / "quy_tac_lich_mua_vu_52_tuan.csv",
         list(rules[0].keys()),

@@ -420,19 +420,19 @@ def build_das_phenology_lookup():
         {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 1, "den_ngay_sau_sa_das": 14, "ma_giai_doan": "Ma", "ten_giai_doan": "Mạ (1-3 lá)", "benh_nhay_cam_nhat": "Dao_on_la"},
         {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 15, "den_ngay_sau_sa_das": 35, "ma_giai_doan": "De_nhanh", "ten_giai_doan": "Đẻ nhánh rộ", "benh_nhay_cam_nhat": "Dao_on_la;Bac_la"},
         {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 36, "den_ngay_sau_sa_das": 54, "ma_giai_doan": "Lam_dong", "ten_giai_doan": "Đứng cái - Làm đòng", "benh_nhay_cam_nhat": "Dao_on_la;Bac_la;Kho_van"},
-        {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 55, "den_ngay_sau_sa_das": 68, "ma_giai_doan": "Tro_bong", "ten_giai_doan": "Thấp tho trỗ - Trỗ đều", "benh_nhay_cam_nhat": "Dao_on_co_bong;Lem_lep_hat;Bac_la;Kho_van"},
+        {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 55, "den_ngay_sau_sa_das": 68, "ma_giai_doan": "Tro", "ten_giai_doan": "Thấp tho trỗ - Trỗ đều", "benh_nhay_cam_nhat": "Dao_on_co_bong;Lem_lep_hat;Bac_la;Kho_van"},
         {"nhom_thoi_gian_sinh_truong": "NGAN_NGAY_DBSCL_90_98", "tu_ngay_sau_sa_das": 69, "den_ngay_sau_sa_das": 98, "ma_giai_doan": "Chin", "ten_giai_doan": "Ngậm sữa - Chắc xanh - Chín", "benh_nhay_cam_nhat": "Lem_lep_hat;Kho_van;Dao_on_co_bong"},
         # Nhóm trung ngày / Vụ Mùa ĐBSH & ST24/ST25 (100-115 ngày)
         {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 1, "den_ngay_sau_sa_das": 18, "ma_giai_doan": "Ma", "ten_giai_doan": "Mạ - Hồi xanh", "benh_nhay_cam_nhat": "Dao_on_la"},
         {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 19, "den_ngay_sau_sa_das": 42, "ma_giai_doan": "De_nhanh", "ten_giai_doan": "Đẻ nhánh", "benh_nhay_cam_nhat": "Dao_on_la;Bac_la"},
         {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 43, "den_ngay_sau_sa_das": 65, "ma_giai_doan": "Lam_dong", "ten_giai_doan": "Đứng cái - Làm đòng", "benh_nhay_cam_nhat": "Bac_la;Kho_van;Dao_on_la"},
-        {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 66, "den_ngay_sau_sa_das": 80, "ma_giai_doan": "Tro_bong", "ten_giai_doan": "Thấp tho trỗ - Trỗ đều", "benh_nhay_cam_nhat": "Dao_on_co_bong;Bac_la;Lem_lep_hat;Kho_van"},
+        {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 66, "den_ngay_sau_sa_das": 80, "ma_giai_doan": "Tro", "ten_giai_doan": "Thấp tho trỗ - Trỗ đều", "benh_nhay_cam_nhat": "Dao_on_co_bong;Bac_la;Lem_lep_hat;Kho_van"},
         {"nhom_thoi_gian_sinh_truong": "TRUNG_NGAY_100_115", "tu_ngay_sau_sa_das": 81, "den_ngay_sau_sa_das": 115, "ma_giai_doan": "Chin", "ten_giai_doan": "Chín sữa - Thu hoạch", "benh_nhay_cam_nhat": "Lem_lep_hat;Kho_van;Bac_la"},
         # Nhóm Vụ Chiêm Xuân ĐBSH (125-140 ngày)
         {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 1, "den_ngay_sau_sa_das": 28, "ma_giai_doan": "Ma", "ten_giai_doan": "Mạ - Bén rễ hồi xanh", "benh_nhay_cam_nhat": "Dao_on_la"},
         {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 29, "den_ngay_sau_sa_das": 62, "ma_giai_doan": "De_nhanh", "ten_giai_doan": "Đẻ nhánh rộ (gặp mưa phùn nồm ẩm)", "benh_nhay_cam_nhat": "Dao_on_la"},
         {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 63, "den_ngay_sau_sa_das": 90, "ma_giai_doan": "Lam_dong", "ten_giai_doan": "Đứng cái - Làm đòng", "benh_nhay_cam_nhat": "Dao_on_la;Kho_van"},
-        {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 91, "den_ngay_sau_sa_das": 106, "ma_giai_doan": "Tro_bong", "ten_giai_doan": "Thấp tho trỗ - Trỗ bông", "benh_nhay_cam_nhat": "Dao_on_co_bong;Kho_van;Lem_lep_hat"},
+        {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 91, "den_ngay_sau_sa_das": 106, "ma_giai_doan": "Tro", "ten_giai_doan": "Thấp tho trỗ - Trỗ bông", "benh_nhay_cam_nhat": "Dao_on_co_bong;Kho_van;Lem_lep_hat"},
         {"nhom_thoi_gian_sinh_truong": "DAI_NGAY_XUAN_DBSH_125_140", "tu_ngay_sau_sa_das": 107, "den_ngay_sau_sa_das": 140, "ma_giai_doan": "Chin", "ten_giai_doan": "Ngậm sữa - Chín", "benh_nhay_cam_nhat": "Dao_on_co_bong;Kho_van;Bac_la"},
     ]
     write_csv(
