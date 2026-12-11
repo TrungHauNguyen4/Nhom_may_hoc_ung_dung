@@ -63,7 +63,7 @@ Trong quá trình kiểm tra hạ tầng mạng các nguồn dữ liệu nông n
 
 ### 4.2. Giải pháp: Bảng Ánh xạ 64 Huyện Trồng lúa (`anh_xa_64_huyen_truoc_sau_sap_nhap_2025.csv`)
 Chúng tôi đã xây dựng bảng tra cứu chuẩn gồm **64 đơn vị cấp huyện/thị** thuộc địa giới gốc của 6 tỉnh (trước sáp nhập), lưu trữ tại `data/01_vi_tri_dia_ly/anh_xa_64_huyen_truoc_sau_sap_nhap_2025.csv` với cấu trúc:
-* `ten_huyen`, `tu_khoa_tim_kiem` (từ khóa chuẩn hóa để khớp văn bản NLP).
+* `ten_huyen`, `tu_khoa_tim_kiem` (từ khóa chuẩn hóa để khớp văn bản NLP theo ranh giới từ; trong `scripts/04_thu_thap_ban_tin_dich_hai_viet_nam.py` đã tự động loại trừ danh sách các tên huyện trùng lặp liên tỉnh như *Châu Thành, Tam Nông, Thanh Bình, Phú Tân, Tân Châu, Chợ Mới, An Phú* khi khớp đơn lẻ để chống gán nhầm tỉnh).
 * `ma_tinh`, `ten_tinh_goc` (giữ cố định không gian sinh thái 6 tỉnh xuyên suốt từ 2019 đến 2026).
 * `ten_tinh_sau_2025` (hỗ trợ tra cứu trên cổng thông tin tỉnh mới).
 

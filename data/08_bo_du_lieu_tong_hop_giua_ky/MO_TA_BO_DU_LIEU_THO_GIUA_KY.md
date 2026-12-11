@@ -1,9 +1,9 @@
 # MÔ TẢ BỘ DỮ LIỆU BẢNG TỔNG HỢP DẠNG THÔ (CHƯA LÀM SẠCH) — PHIÊN BẢN THẨM ĐỊNH ĐA NHÃN
 
-Thư mục `data/08_bo_du_lieu_tong_hop_giua_ky/` chứa **1 tệp dữ liệu bảng thống nhất duy nhất dạng thô (Raw Unified Multi-label Tabular Dataset)**: `bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv` (**`1.060 dòng × 98 cột`**), được tổng hợp nguyên trạng từ các phân hệ dữ liệu gốc (`01` $\rightarrow$ `07`) thông qua script [`scripts/06_tong_hop_bo_du_lieu_tho_giua_ky.py`](file:///d:/Nhóm_máy_học_ứng_dụng/scripts/06_tong_hop_bo_du_lieu_tho_giua_ky.py) và module dùng chung [`src/tinh_dac_trung.py`](file:///d:/Nhóm_máy_học_ứng_dụng/src/tinh_dac_trung.py).
+Thư mục `data/08_bo_du_lieu_tong_hop_giua_ky/` chứa **1 tệp dữ liệu bảng thống nhất duy nhất dạng thô (Raw Unified Multi-label Tabular Dataset)**: `bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv` (**`1.060 dòng × 98 cột`**), được tổng hợp nguyên trạng từ các phân hệ dữ liệu gốc (`01` $\rightarrow$ `07`) thông qua script [`scripts/06_tong_hop_bo_du_lieu_tho_giua_ky.py`](../../scripts/06_tong_hop_bo_du_lieu_tho_giua_ky.py) và module dùng chung [`src/tinh_dac_trung.py`](../../src/tinh_dac_trung.py).
 
 > [!IMPORTANT]
-> **Nguyên tắc thiết kế cho Báo cáo Giữa kỳ:** Bộ dữ liệu này giữ nguyên trạng thái thô tự nhiên sau khi ghép nối đa nguồn (chưa xóa `19` dòng lịch sử rời rạc trước 2021, chưa gộp `26` dòng trùng khóa đa nguồn, chưa lọc `88` dòng tuần nghỉ đông không trồng lúa, chưa điền khuyết `263` dòng trống lịch sử bệnh năm trước và chưa cắt bỏ các cột đa cộng tuyến/hậu nghiệm) để toàn bộ quy trình **Làm sạch & Đóng gói `sklearn.Pipeline`** được thực hiện minh bạch bằng code Python trong [`notebooks/P1_Chuanbi_dulieu_benh_lua.ipynb`](file:///d:/Nhóm_máy_học_ứng_dụng/notebooks/P1_Chuanbi_dulieu_benh_lua.ipynb).
+> **Nguyên tắc thiết kế cho Báo cáo Giữa kỳ:** Bộ dữ liệu này giữ nguyên trạng thái thô tự nhiên sau khi ghép nối đa nguồn (chưa xóa `19` dòng lịch sử rời rạc trước 2021, chưa gộp `26` dòng trùng khóa đa nguồn, chưa lọc `88` dòng tuần nghỉ đông không trồng lúa, chưa điền khuyết `263` dòng trống lịch sử bệnh năm trước và chưa cắt bỏ các cột đa cộng tuyến/hậu nghiệm) để toàn bộ quy trình **Làm sạch & Đóng gói `sklearn.Pipeline`** được thực hiện minh bạch bằng code Python trong [`notebooks/P1_Chuanbi_dulieu_benh_lua.ipynb`](../../notebooks/P1_Chuanbi_dulieu_benh_lua.ipynb).
 
 ---
 

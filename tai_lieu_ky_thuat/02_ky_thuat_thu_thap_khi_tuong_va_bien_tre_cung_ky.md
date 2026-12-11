@@ -34,6 +34,7 @@ $$\text{so\_gio\_uot\_la\_ban\_dem\_20h\_08h}(d) = \sum_{h \in [20..23] \cup [0.
 Đồng thời tính thêm:
 * **Biên độ nhiệt ngày đêm:** `bien_do_nhiet_ngay_dem_c = nhiet_do_cao_nhat_c - nhiet_do_thap_nhat_c` *(biên độ $>8^\circ\text{C}$ làm giảm sức đề kháng vách tế bào lúa đối với nấm đạo ôn)*.
 * **Số giờ nắng thực tế:** `so_gio_nang = sunshine_duration / 3600` *(quy đổi từ giây sang giờ)*.
+* **Đóng gói module dùng chung chống lệch Huấn luyện – Triển khai (`Train–Serve Skew`):** Toàn bộ hàm tính giờ ướt lá ban đêm (`tinh_gio_uot_la_tu_chuoi_gio`), hàm tổng hợp 21 biến cửa sổ 7 ngày & 14 ngày (`tinh_dac_trung_thoi_tiet_7_14_ngay`) và hàm mã hóa lượng giác chu kỳ tuần/tháng (`ma_hoa_chu_ky_thoi_gian`) đã được chuẩn hóa tại [`src/tinh_dac_trung.py`](../src/tinh_dac_trung.py) để dùng chung thống nhất giữa script tổng hợp, Notebook và ứng dụng dự báo.
 
 ---
 
@@ -59,6 +60,7 @@ Bảng `quy_tac_lich_mua_vu_52_tuan.csv` (`104 dòng = 52 tuần × 2 vùng`) kh
 1. `mua_vu_chinh` và `mua_vu_goi_dau`: Bắt chính xác các tuần chuyển giao tại ĐBSCL (tuần 11–14: thu hoạch *Đông Xuân* song song xuống giống *Hè Thu*; tuần 27–31: *Hè Thu* gối *Thu Đông*; tuần 38–44: *Thu Đông* gối *Đông Xuân*).
 2. `la_giai_doan_chuyen_vu` (`0` hoặc `1`): Cờ nhị phân giúp mô hình nhận biết thời điểm tồn tại đồng thời cả lúa chín (nhạy cảm *Đạo ôn cổ bông, Lem lép hạt*) và lúa mạ (nhạy cảm *Bọ trĩ, Đạo ôn lá*).
 3. Trạng thái `Nghi_dong` (`Khong_trong_lua`) cho các tuần `43..52` tại `DBSH` (cuối tháng 10 đến hết tháng 12, khi đồng ruộng miền Bắc đã gặt xong lúa Mùa và chuyển sang trồng cây vụ Đông hoặc phơi ải).
+4. **Chuẩn hóa trực tiếp cột `giai_doan_chuan` về đúng 5 giai đoạn sinh trưởng (`Ma, De_nhanh, Lam_dong, Tro, Chin`):** Ở tuần chuyển vụ (`la_giai_doan_chuyen_vu = 1`), lấy giai đoạn của vụ chính; các khoảng liên tiếp mang nhãn kép (`Tro_chin`, `De_nhanh / Lam_dong`, `Ma / De_nhanh`) trong cùng `(ma_vung, mua_vu_chinh)` được chia nửa đầu là pha trước và nửa sau là pha sau (khoảng lẻ tuần thì tuần giữa thuộc nửa đầu). Thiết kế này giúp mô hình không bị rò rỉ nhãn từ cách viết tiếng Việt trong bản tin và khớp 100% với đầu ra nội suy `DAS` khi triển khai.
 
 ### 4.2. Thuật toán Cửa sổ Trượt 3 Tuần (`[W-1, W, W+1]`) cho Dữ liệu Cùng kỳ Năm trước (`YoY Lag`)
 Khi tính đặc trưng cùng kỳ năm trước tại `so_sanh_cung_ky_theo_tinh/<ma_tinh>_cung_ky_nam_truoc_2020_2026.csv` (`361 tuần/tỉnh × 6 = 2.166 dòng`), chúng tôi giải quyết 2 bài toán thực tế:
@@ -69,4 +71,4 @@ $$\bar{X}_{\text{cùng kỳ}}(T, W) = \frac{1}{3} \sum_{k \in \{-1, 0, +1\}} X_{
 
 $$\Delta X_{\text{YoY}}(T, W) = X_{\text{tuần}}(T, W) - \bar{X}_{\text{cùng kỳ}}(T, W)$$
 
-Bộ biến chênh lệch `chenh_lech_nhiet_do_cung_ky_c`, `chenh_lech_do_am_cung_ky_phan_tram`, `chenh_lech_luong_mua_cung_ky_mm` giúp mô hình Học máy phát hiện trực tiếp **dị thường thời tiết (Weather Anomalies)** so với nền khí hậu thông thường của chính tuần đó tại địa phương đó.
+Bộ biến chênh lệch `chenh_lech_nhiet_do_cung_ky_c`, `chenh_lech_do_am_cung_ky_phan_tram`, `chenh_lech_luong_mua_cung_ky_mm` giúp mô hình Học máy phát hiện trực tiếp **dị thường thời tiết (Weather Anomalies)** so với nền khí hậu thông thường của chính tuần đó tại địa phương đó. Bên cạnh khí tượng cùng kỳ, ở bước tổng hợp (`scripts/06`), hệ thống còn tính **4 cờ bệnh cùng kỳ năm trước** (`cung_ky_co_dao_on`, `cung_ky_co_bac_la`, `cung_ky_co_kho_van`, `cung_ky_co_lem_lep`) theo phép hợp `OR` trên đúng cửa sổ `[W-1, W, W+1]` năm `T-1`, đi kèm cờ chỉ báo đầu chuỗi **`cung_ky_khong_co_du_lieu`** (`1` khi năm trước chưa có dữ liệu giám sát, điền `0` cho 4 cờ bệnh ở Notebook P1 để mô hình không nhầm với trạng thái xác thực không có bệnh).

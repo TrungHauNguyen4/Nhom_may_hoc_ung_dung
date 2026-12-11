@@ -10,7 +10,7 @@
 ### 2.1. Ý tưởng cốt lõi: Dự báo Sớm trên Dữ liệu Bảng (Tabular Early Warning)
 Thay vì chỉ nhận diện bệnh khi cây lúa đã xuất hiện triệu chứng nặng trên lá, hệ thống tập trung sâu vào **1 mô hình Học máy Dạng bảng Dự báo Sớm (Early Warning System)**:
 *   **Đầu vào:** Người dùng nhập **Vị trí (Tỉnh/Huyện) + Thời gian (Ngày/Tuần) + Các chỉ số thời tiết – môi trường** *(hoặc hệ thống tự kéo 7–14 ngày gần nhất từ Open-Meteo API)* kèm **thông tin thửa ruộng (Giống lúa, Ngày gieo sạ, kỹ thuật canh tác)**.
-*   **Đầu ra:** Hệ thống tính đúng giai đoạn sinh trưởng từ ngày gieo sạ (`DAS`) và trả về **xác suất nguy cơ (`0% – 100%`) của từng loại bệnh chủ lực** (*Đạo ôn, Bạc lá/Cháy bìa lá, Khô vằn, Lem lép hạt*) đối chứng với trạng thái *Không bệnh* để cảnh báo sớm trước khi dịch bùng phát.
+*   **Đầu ra:** Hệ thống tính đúng giai đoạn sinh trưởng chuẩn (`5` pha: `Ma, De_nhanh, Lam_dong, Tro, Chin`) và dự báo đồng thời **4 xác suất nguy cơ nền cấp tỉnh trong tuần (`0% – 100%`)** cho **4 loại bệnh chủ lực** (*`co_dao_on` – Đạo ôn, `co_bac_la` – Bạc lá/Cháy bìa lá, `co_kho_van` – Khô vằn, `co_lem_lep` – Lem lép hạt*; một tuần có thể đồng nhiễm nhiều bệnh, dòng cả 4 cờ bằng `0` là trạng thái không phát sinh dịch), sau đó hiệu chỉnh hậu xử lý theo cấp kháng giống IRRI 1–9 và kỹ thuật canh tác.
 
 ### 2.2. Phạm vi địa lý (2 vùng lúa trọng điểm – 6 vùng tỉnh đại diện)
 Việc chọn 2 vùng lúa lớn nhất Việt Nam tạo ra sự tương phản rõ rệt về khí hậu (nhiệt đới gió mùa cận xích đạo ở miền Nam vs. nhiệt đới gió mùa có mùa đông lạnh ở miền Bắc) và cơ cấu mùa vụ, giúp bộ dữ liệu có tính phân tách đặc trưng rất tốt cho mô hình ML:
@@ -120,9 +120,9 @@ Mỗi vùng sinh thái có lịch thời vụ hoàn toàn khác nhau. Dữ liệ
 | **ĐBSH** | `Chiem_Xuan` (Đông Xuân) | Cấy T1–T2 (quanh Lập Xuân), trỗ T5, gặt T6 | Trời nồm ẩm, mưa phùn tháng 3–4, thiếu nắng $\rightarrow$ Nguy cơ cực cao **Đạo ôn lá, Đạo ôn cổ bông**. |
 | **ĐBSH** | `Vu_Mua` (Vụ Mùa) | Cấy T6–T7, trỗ T9, thu hoạch T10 | Nhiệt độ cao, mưa bão dồn dập tháng 7–9 $\rightarrow$ Nguy cơ rất cao **Bạc lá vi khuẩn, Đốm sọc vi khuẩn, Khô vằn**. |
 
-*   **Lưu ý xử lý hiện tượng "Gối vụ" ở ĐBSCL:** Vào các tháng giao mùa (tháng 3–4, tháng 7–8, tháng 10–11), trên cùng một tỉnh miền Tây thường tồn tại song song trà lúa cuối vụ trước (giai đoạn *Trỗ – Chín*) và trà lúa đầu vụ sau (giai đoạn *Mạ – Đẻ nhánh*). Vì vậy:
-    *   **Ưu tiên số 1:** Trích xuất trực tiếp `season` và `growth_stage` (*Mạ, Đẻ nhánh, Làm đòng, Trỗ – Chín*) từ nội dung bản tin BVTV của tuần đó.
-    *   **Ưu tiên số 2:** Chỉ dùng bảng quy tắc `crop_calendar_rules.csv` để điền khuyết cho các bản ghi không ghi rõ tên vụ.
+*   **Lưu ý xử lý hiện tượng "Gối vụ" & Chuẩn hóa 5 Giai đoạn Sinh trưởng (Cập nhật sau thẩm định Q2, R1, R6):** Vào các tháng giao mùa (tháng 3–4, tháng 7–8, tháng 10–11), trên cùng một tỉnh miền Tây thường tồn tại song song trà lúa cuối vụ trước và trà lúa đầu vụ sau. Để chống rò rỉ nhãn từ cách viết chữ tiếng Việt trong bản tin và đồng bộ 100% với đầu vào ngày gieo sạ (`DAS`) khi triển khai App:
+    *   **Chuẩn hóa đầu vào mô hình:** Sử dụng cột `giai_doan_chuan` chuẩn hóa trực tiếp từ `quy_tac_lich_mua_vu_52_tuan.csv` về đúng **5 giai đoạn** `{'Ma', 'De_nhanh', 'Lam_dong', 'Tro', 'Chin'}` (tuần gối vụ lấy giai đoạn của vụ chính kết hợp cờ `la_giai_doan_chuyen_vu = 1` và `mua_vu_goi_dau`).
+    *   **Kiểm chứng thực nghiệm (`R6`):** Giai đoạn có diện tích đứng ruộng lớn nhất bóc tách từ bản tin VFA chỉ giữ làm cột tham khảo độc lập để đo tỉ lệ khớp với lịch mùa vụ chuẩn (không đưa vào ma trận đặc trưng `X`).
 
 ---
 
@@ -134,11 +134,11 @@ Mỗi vùng sinh thái có lịch thời vụ hoàn toàn khác nhau. Dữ liệ
     *   Nếu tập huấn luyện mục tiêu bắt đầu từ `01/2020`, cần kéo dữ liệu thời tiết (`weather_env_raw.csv`) lùi về từ **`01/2019`** để toàn bộ các dòng năm 2020 đều tính được đầy đủ chỉ số cùng kỳ năm trước mà không bị `NaN`.
 *   **Quy tắc cửa sổ trượt 3 tuần khử lệch pha lịch Âm – Dương:**
     *   Lịch gieo cấy lúa ở Việt Nam (đặc biệt vụ Chiêm Xuân miền Bắc) phụ thuộc vào tiết khí và Tết Nguyên đán nên có thể xê dịch 1–2 tuần giữa các năm dương lịch.
-    *   Thay vì chỉ lấy cứng đúng tuần `W` của năm `T - 1`, nên tính trung bình cửa sổ **`[W - 1, W, W + 1]` của năm `T - 1`** cho các đặc trưng:
-        *   `prev_year_disease`: Nhãn bệnh xuất hiện tại tỉnh đó trong khoảng tuần `W ± 1` năm ngoái (phản ánh nguồn bào tử/mầm bệnh lưu tồn trên đồng ruộng).
-        *   `prev_year_temp_mean` & `temp_diff_yoy = current_temp_14d - prev_year_temp_mean`.
-        *   `prev_year_humidity_mean` & `humidity_diff_yoy`.
-        *   `prev_year_rainfall_sum` & `rainfall_diff_yoy`.
+    *   Thay vì chỉ lấy cứng đúng tuần `W` của năm `T - 1`, hệ thống tính trên cửa sổ **`[W - 1, W, W + 1]` của năm `T - 1`** cho các đặc trưng:
+        *   `cung_ky_co_dao_on`, `cung_ky_co_bac_la`, `cung_ky_co_kho_van`, `cung_ky_co_lem_lep`: **4 cờ nhị phân đa nhãn** (phép hợp `OR` trong khoảng tuần `W ± 1` năm ngoái, phản ánh nguồn bào tử/mầm bệnh lưu tồn trên đồng ruộng), đi kèm cờ `cung_ky_khong_co_du_lieu` (`1` cho các tuần đầu chuỗi chưa có lịch sử bệnh năm trước).
+        *   `nhiet_do_cung_ky_nam_truoc_c` & `chenh_lech_nhiet_do_cung_ky_c`.
+        *   `do_am_cung_ky_nam_truoc_phan_tram` & `chenh_lech_do_am_cung_ky_phan_tram`.
+        *   `luong_mua_cung_ky_nam_truoc_mm` & `chenh_lech_luong_mua_cung_ky_mm`, cùng số giờ ướt lá đêm và độ ẩm đất cùng kỳ.
 
 ---
 
@@ -196,15 +196,16 @@ Các Chi cục Trồng trọt & BVTV và UBND cấp huyện thường đính kè
 
 ## 4. Quy trình chốt danh sách dữ liệu đã thu thập (Cấu trúc Tiếng Việt không dấu tách biệt)
 
-Toàn bộ dữ liệu thô và dữ liệu bóc tách đã được thu thập đầy đủ vào thư mục `data/` với **tên thư mục, tên file và tên trường chuẩn hóa bằng tiếng Việt không dấu (`snake_case`)**, tách riêng theo 6 phân vùng:
+Toàn bộ dữ liệu thô, dữ liệu bóc tách và dữ liệu sạch đã được hoàn thiện vào thư mục `data/` với **tên thư mục, tên file và tên trường chuẩn hóa bằng tiếng Việt không dấu (`snake_case`)**, tổ chức liền mạch qua 9 phân vùng (`01` $\rightarrow$ `09`):
 
 1.  **`01_vi_tri_dia_ly/thong_tin_6_tinh_trong_lua.csv`** & **`anh_xa_64_huyen_truoc_sau_sap_nhap_2025.csv`**: Chứa 6 tỉnh mục tiêu kèm `ma_vung`, `huyen_trong_lua_dai_dien`, `vi_do`, `kinh_do` theo đúng **Bảng 1.2** và bảng ánh xạ 64 huyện trồng lúa (**Mục 1.3**).
 2.  **`02_thoi_tiet_moi_truong/nguon_open_meteo/theo_tinh/<ma_tinh>_thoi_tiet_ngay_2019_2026.csv`** (và bản đối chiếu vệ tinh tại `nguon_nasa_power/theo_tinh/`): Kéo tự động cho cả 6 tọa độ vùng lúa giai đoạn **01/01/2019 – 30/11/2026** ($6 \text{ tỉnh} \times 2.891 \text{ ngày} = 17.346 \text{ dòng}$), gồm đầy đủ `nhiet_do_tb_c`, `bien_do_nhiet_ngay_dem_c`, `do_am_tb_phan_tram`, `diem_suong_tb_c`, `so_gio_uot_la_ban_dem_20h_08h`, `tong_luong_mua_mm`, `toc_do_gio_toi_da_kmh`, `so_gio_nang`, `nhiet_do_dat_0_7cm_c`, `do_am_dat_0_7cm_m3m3`.
-3.  **`03_lich_mua_vu/quy_tac_lich_mua_vu_52_tuan.csv`**: Bảng quy đổi 52 tuần × 2 vùng (`ma_vung`, `tuan_trong_nam`, `mua_vu_chinh`, `mua_vu_goi_dau`, `giai_doan_sinh_truong_pho_bien`) kèm kho báo cáo tiến độ sản xuất thực tế từ VFA.
-4.  **`04_du_lieu_cung_ky_nam_truoc/so_sanh_cung_ky_theo_tinh/<ma_tinh>_cung_ky_nam_truoc_2020_2026.csv`**: Chuỗi đối chiếu cùng kỳ năm trước theo cửa sổ trượt 3 tuần cho từng tỉnh.
-5.  **`05_nhan_dich_hai_lua/bang_nhan_benh_da_boc_tach/nhan_benh_lua_theo_tuan_6_tinh.csv`**: Trích xuất từ 168 bản tin tuần chính thức (`1.008 dòng` gồm **524 bản ghi có bệnh** và **484 bản ghi `Khong_benh`**), kèm `su_kien_benh_lua_tu_bao_chi_6_tinh.csv` và toàn bộ văn bản gốc lưu riêng tại `nguon_thu_thap_goc/`.
-6.  **`06_du_lieu_quoc_te_doi_chieu/`**: Các bộ dữ liệu mở quốc tế từ Zenodo đã Việt hóa tên file và tên cột để đối chiếu độc lập.
-7.  **`07_giong_lua_va_canh_tac/` (Cá thể hóa dự báo cấp thửa ruộng)**: Gồm `danh_muc_22_giong_lua_chu_luc_vn.csv` (thang nhiễm IRRI 1–9 cho Đạo ôn, Bạc lá, Khô vằn, Lem lép hạt, Rầy nâu của 22 giống lúa phổ biến ĐBSCL & ĐBSH), `bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv` (suy ra giai đoạn lúa từ ngày gieo sạ `DAS`) và `quy_tac_he_so_rui_ro_canh_tac.csv`.
-8.  **`08_bo_du_lieu_tong_hop_giua_ky/` (File bảng thống nhất nộp Giữa kỳ)**: Chứa tệp duy nhất `bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv` (`1.046 dòng × 86 cột` tổng hợp nguyên trạng chưa làm sạch từ toàn bộ các nguồn trên), đi kèm từ điển giải thích chi tiết 86 cột tiếng Việt có dấu.
+3.  **`03_lich_mua_vu/quy_tac_lich_mua_vu_52_tuan.csv`**: Bảng quy đổi 52 tuần × 2 vùng (`104` dòng, `9` cột, chuẩn hóa trực tiếp cột `giai_doan_chuan` về 5 giai đoạn `Ma, De_nhanh, Lam_dong, Tro, Chin` + `Nghi_dong`) kèm kho báo cáo tiến độ sản xuất thực tế từ VFA.
+4.  **`04_du_lieu_cung_ky_nam_truoc/so_sanh_cung_ky_theo_tinh/<ma_tinh>_cung_ky_nam_truoc_2020_2026.csv`**: Chuỗi đối chiếu thời tiết cùng kỳ năm trước theo cửa sổ trượt 3 tuần `[W-1, W, W+1]` cho từng tỉnh (`2.166` dòng).
+5.  **`05_nhan_dich_hai_lua/bang_nhan_benh_da_boc_tach/`**: Bóc tách Đa nhãn 4 cờ bệnh (`co_dao_on, co_bac_la, co_kho_van, co_lem_lep`) từ 168 bản tin tuần VFA thành `nhan_benh_lua_theo_tuan_6_tinh.csv` (`1.008 dòng × 24 cột`) và từ kho bổ sung 89 văn bản miền Bắc / báo chí / Chi cục tỉnh thành `su_kien_benh_lua_tu_bao_chi_6_tinh.csv` (`52 dòng × 20 cột`), gắn đầy đủ `nguon_nhan` và `do_tin_cay_nhan` (`cao` / `thap`), lưu tách biệt 5 kho văn bản gốc tại `nguon_thu_thap_goc/`.
+6.  **`06_du_lieu_quoc_te_doi_chieu/`**: Các bộ dữ liệu mở quốc tế từ Zenodo (`21972083`, `10399258`, `7000146`) đã Việt hóa tên file và tên cột để đối chiếu phương pháp luận độc lập.
+7.  **`07_giong_lua_va_canh_tac/` (Tầng hậu xử lý quy tắc nông học)**: Gồm `danh_muc_22_giong_lua_chu_luc_vn.csv` (thang nhiễm IRRI 1–9 của 22 giống lúa chủ lực ĐBSCL & ĐBSH), `bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv` (nội suy `DAS` đồng bộ đúng 5 mã giai đoạn chuẩn) và `quy_tac_he_so_rui_ro_canh_tac.csv`.
+8.  **`08_bo_du_lieu_tong_hop_giua_ky/` (File bảng thống nhất dạng thô Đa nhãn)**: Chứa tệp duy nhất `bo_du_lieu_tong_hop_du_bao_benh_lua_tho.csv` (**`1.060 dòng × 98 cột`** tổng hợp nguyên trạng chưa làm sạch qua module dùng chung `src/tinh_dac_trung.py`), đi kèm tài liệu mô tả và từ điển giải thích chi tiết đủ 98 cột tiếng Việt có dấu.
+9.  **`09_du_lieu_sach_huan_luyen/` (Bộ dữ liệu sạch Đa nhãn & `sklearn.Pipeline` xuất từ `Notebook P1`)**: Gồm 9 tệp chuẩn hóa (`du_lieu_sach_day_du.csv` `931 × 54`, tập tin cậy cao `X_train / X_train_scaled` `479 × 60`, `X_test / X_test_scaled` `122 × 60`, `y_train / y_test` `4` cột nhãn nhị phân, `bo_tien_xu_ly_pipeline.joblib` và `cau_hinh_dac_trung_va_chia_tap.json` cho thực nghiệm Ablation `C0/C1/C2`).
 
-Với cấu trúc 8 phân vùng dữ liệu bảng gọn nhẹ và nhất quán trên, dự án tập trung 100% chiều sâu vào quy trình làm sạch dữ liệu bằng code, trích xuất đặc trưng thời tiết – nông học và huấn luyện mô hình Học máy Dự báo sớm.
+Với cấu trúc 9 phân vùng dữ liệu bảng và module tính đặc trưng dùng chung `src/tinh_dac_trung.py`, dự án hoàn tất trọn vẹn giai đoạn chuẩn bị & thẩm định dữ liệu Giữa kỳ, sẵn sàng bước sang giai đoạn huấn luyện mô hình Học máy Dự báo sớm Đa nhãn (`Notebook P2`).

@@ -16,7 +16,8 @@ from collections import defaultdict
 from pathlib import Path
 import requests
 
-BASE_DIR = Path(r"d:\Nhóm_máy_học_ứng_dụng\data")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = PROJECT_ROOT / "data"
 META_PATH = BASE_DIR / "01_vi_tri_dia_ly" / "thong_tin_6_tinh_trong_lua.csv"
 
 START_DATE = "2019-01-01"

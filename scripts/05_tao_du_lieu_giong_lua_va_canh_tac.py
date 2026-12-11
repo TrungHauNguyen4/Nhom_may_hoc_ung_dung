@@ -12,7 +12,8 @@ phục vụ tính đúng Giai đoạn lúa từ Ngày gieo sạ (DAS) và hiệu
 import csv
 from pathlib import Path
 
-BASE_DIR = Path(r"d:\Nhóm_máy_học_ứng_dụng\data\07_giong_lua_va_canh_tac")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = PROJECT_ROOT / "data" / "07_giong_lua_va_canh_tac"
 
 
 def write_csv(path: Path, fieldnames: list, rows: list):

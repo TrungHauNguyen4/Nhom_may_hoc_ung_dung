@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import requests
 
-BASE_DIR = Path(r"d:\Nhóm_máy_học_ứng_dụng\data\06_du_lieu_quoc_te_doi_chieu")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = PROJECT_ROOT / "data" / "06_du_lieu_quoc_te_doi_chieu"
 
 ZENODO_RECORDS = [
     (21972083, "zenodo_21972083_philippines_weekly"),

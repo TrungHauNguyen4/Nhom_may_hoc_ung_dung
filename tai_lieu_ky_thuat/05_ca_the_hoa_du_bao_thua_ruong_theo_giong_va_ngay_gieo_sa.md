@@ -1,77 +1,72 @@
-# TÀI LIỆU KỸ THUẬT 05: MÔ HÌNH CÁ THỂ HÓA DỰ BÁO SỚM CẤP THỬA RUỘNG THEO GIỐNG LÚA & NGÀY GIEO SẠ (DAS)
+# TÀI LIỆU KỸ THUẬT 05: KIẾN TRÚC DỰ BÁO NỀN CẤP TỈNH ĐA NHÃN & TẦNG HẬU XỬ LÝ QUY TẮC NÔNG HỌC THỬA RUỘNG
 
-## 1. Mục tiêu Thiết kế: Từ Dự báo Khí tượng Vùng đến Cảnh báo Sát Từng Thửa Ruộng
+## 1. Nguyên tắc Tách bạch Minh bạch: Dự báo Học máy Cấp Tỉnh vs. Hậu xử lý Quy tắc Nông học (`L5, T1, T2`)
 
-Hệ thống tập trung sâu vào **1 mô hình Học máy Dạng bảng duy nhất (Tabular Early-Warning System)** nhằm giải quyết trọn vẹn luồng ứng dụng thực tế:
-* **Đầu vào từ người dùng:** `Vị trí (Tỉnh/Huyện)` + `Thời gian dự báo (Ngày/Tuần)` + `Các chỉ số thời tiết – môi trường 7–14 ngày qua` *(nhập trực tiếp hoặc hệ thống tự kéo từ Open-Meteo API)* + `Thông tin thửa ruộng (Giống lúa, Ngày gieo sạ, Kỹ thuật canh tác tùy chọn)`.
-* **Đầu ra của hệ thống:** Phân phối **xác suất nguy cơ (`0% – 100%`)** cho 4 bệnh hại lúa trọng điểm (**Đạo ôn, Bạc lá/Cháy bìa lá, Khô vằn, Lem lép hạt**) đối chứng với trạng thái **An toàn (`Khong_benh`)**, kèm khuyến cáo phòng trừ sớm trước khi dịch bùng phát diện rộng.
-
-Để đảm bảo **bảng dữ liệu huấn luyện giữ nguyên 100% số liệu thực tế** (không sinh dòng giả lập) nhưng khi dự báo vẫn phản ánh nhạy bén sự khác biệt giữa hai thửa ruộng trồng hai giống lúa khác nhau hoặc xuống giống lệch ngày nhau, hệ thống kết hợp **Mô hình Học máy Dự báo Nền** với **Tầng Hiệu chỉnh Nông học Thửa ruộng (`data/07_giong_lua_va_canh_tac/`)**.
+Theo kết luận thẩm định kỹ thuật (**L5, T1, T2** trong [`DanhGia_ThamDinh.md`](../DanhGia_ThamDinh.md)):
+* Nhãn bệnh huấn luyện được trích xuất ở **cấp tỉnh theo tuần**, và dữ liệu khí tượng lấy từ **tâm ô lưới ERA5-Land (~9 km)** đại diện cho vùng chuyên canh lúa của tỉnh. Các cột trung bình giống theo vùng (`cap_nhiem_*_tb_giong_vung`) chỉ nhận 1 hằng số cho mỗi vùng nên đã được loại bỏ khỏi đầu vào mô hình Học máy để chống đa cộng tuyến giả tạo (**L5**).
+* Do đó, hệ thống tách bạch minh bạch thành **2 tầng nối tiếp**:
+  1. **Tầng 1 — Mô hình Học máy Dự báo Sớm Đa nhãn (`Tabular Multi-label ML`):** Huấn luyện trên `601` bản ghi thực tế tin cậy cao, trả về **4 xác suất nguy cơ dịch bệnh nền cấp tỉnh trong tuần** $P_{\text{ML}}(d = 1 \mid \mathbf{x}) \in (0, 1)$ cho 4 bệnh độc lập: `co_dao_on`, `co_bac_la`, `co_kho_van`, `co_lem_lep`.
+  2. **Tầng 2 — Bộ Hậu xử lý Quy tắc Chuyên gia Nông học (`data/07_giong_lua_va_canh_tac/`):** Điều chỉnh từng xác suất nền một cách độc lập dựa trên **Giống lúa cụ thể (thang kháng bệnh IRRI 1–9)**, **Ngày gieo sạ (`DAS`)** và **Kỹ thuật canh tác** mà người nông dân nhập vào *(trình bày rõ trên báo cáo và giao diện là tầng quy tắc chuyên gia nông học, không phải tham số học từ dữ liệu thửa ruộng — **T2**)*.
 
 ---
 
-## 2. Sơ đồ Luồng Dự báo Sớm & Cá thể hóa Thửa ruộng
+## 2. Sơ đồ Luồng Dự báo Sớm Đa nhãn & Hậu xử lý Quy tắc Nông học
 
 ```mermaid
 flowchart LR
     subgraph IN["ĐẦU VÀO NGƯỜI DÙNG / API"]
         direction TB
-        U1["Vị trí (Tỉnh/Huyện) & Thời điểm<br/>(01_vi_tri_dia_ly + 03_lich_mua_vu)"]
-        U2["Chuỗi Khí tượng 7–14 ngày & Cùng kỳ<br/>(Tự động kéo Open-Meteo hoặc nhập tay)"]
-        U3["Thông tin Thửa ruộng:<br/>Giống lúa + Ngày gieo sạ (+ Canh tác)"]
+        U1["Vị trí Tỉnh & Tuần/Tháng<br/>(Mã hóa sin/cos qua src/tinh_dac_trung.py)"]
+        U2["Chuỗi Khí tượng 7–14 ngày & Cùng kỳ<br/>(Tự động kéo Open-Meteo qua src/tinh_dac_trung.py)"]
+        U3["Thông tin Thửa ruộng (Tùy chọn):<br/>Giống lúa + Ngày gieo sạ DAS + Canh tác"]
     end
 
-    U3 -->|"Tính DAS = Ngày dự báo - Ngày sạ"| DAS["Tra cứu Giai đoạn Sinh trưởng Thực tế<br/>(bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv)"]
-    U1 --> ML["MÔ HÌNH HỌC MÁY DỰ BÁO SỚM<br/>(LightGBM / XGBoost / CatBoost)<br/>Huấn luyện trên 1.046 bản ghi thực tế"]
+    U3 -->|"noi_suy_giai_doan_tu_das()"| DAS["5 Giai đoạn Sinh trưởng Chuẩn<br/>{Ma, De_nhanh, Lam_dong, Tro, Chin}"]
+    U1 --> ML["MÔ HÌNH HỌC MÁY ĐA NHÃN<br/>(Pipeline + 4 Bộ Phân lớp Nhị phân)<br/>Huấn luyện trên 601 bản ghi tin cậy cao"]
     U2 --> ML
-    DAS -->|"Cung cấp đúng Giai đoạn lúa"| ML
+    DAS -->|"Truyền đúng mã giai_doan_lua"| ML
 
-    ML --> P0["Xác suất Nguy cơ Nền theo Khí tượng & Giai đoạn<br/>P_nen(Dao_on, Bac_la, Kho_van, Lem_lep, Khong_benh)"]
-    U3 -->|"Tra cấp nhiễm IRRI 1–9<br/>(danh_muc_22_giong_lua_chu_luc_vn.csv)"| ADJ["BỘ HIỆU CHỈNH RỦI RO THỬA RUỘNG<br/>(Hệ số kháng giống & Kỹ thuật canh tác)"]
+    ML --> P0["4 Xác suất Nguy cơ Nền Cấp Tỉnh (%)<br/>P_ML(co_dao_on), P_ML(co_bac_la),<br/>P_ML(co_kho_van), P_ML(co_lem_lep)"]
+    U3 -->|"Tra cấp nhiễm IRRI 1–9 & Canh tác<br/>(07_giong_lua_va_canh_tac/)"| ADJ["TẦNG HẬU XỬ LÝ QUY TẮC NÔNG HỌC<br/>(Hiệu chỉnh Tỷ số cược Odds từng bệnh)"]
     P0 --> ADJ
-    ADJ --> OUT["XÁC SUẤT NGUY CƠ CUỐI CÙNG CHO THỬA RUỘNG (%)<br/>+ Cảnh báo Sớm & Khuyến cáo Phòng trừ"]
+    ADJ --> OUT["4 XÁC SUẤT NGUY CƠ HIỆU CHỈNH (%)<br/>+ Cảnh báo Sớm & Khuyến cáo Phòng trừ"]
 ```
 
 ---
 
-## 3. Ba Thành phần Dữ liệu Nông học Phục vụ Cá thể hóa (`07_giong_lua_va_canh_tac/`)
+## 3. Ba Thành phần Tham chiếu Nông học (`07_giong_lua_va_canh_tac/`) & Đồng bộ `Train–Serve`
 
-### 3.1. Xác định Chính xác Giai đoạn Sinh trưởng từ Ngày gieo sạ (`DAS`)
-Thay vì chỉ dựa vào tháng dương lịch chung của toàn tỉnh, khi nông dân cung cấp `ngay_gieo_sa`, hệ thống tính chính xác **Số ngày sau sạ/cấy (`DAS = ngay_du_bao - ngay_gieo_sa`)** và đối chiếu vào `bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv` theo nhóm thời gian sinh trưởng của giống lúa đó:
-* **Nhóm ngắn ngày ĐBSCL (`90–98 ngày`, ví dụ *Đài Thơm 8, OM5451, OM18, Jasmine 85*):**
-  * `1–14 DAS`: Mạ $\rightarrow$ `15–35 DAS`: Đẻ nhánh $\rightarrow$ `36–54 DAS`: Làm đòng $\rightarrow$ **`55–68 DAS`: Thấp tho trỗ – Trỗ đều** $\rightarrow$ `69–98 DAS`: Chín.
-* **Nhóm trung ngày (`100–115 ngày`, ví dụ *ST25, ST24* và lúa *Vụ Mùa ĐBSH*):**
-  * Kỳ trỗ bông nhạy cảm rơi vào **`66–80 DAS`**.
-* **Nhóm dài ngày *Vụ Chiêm Xuân ĐBSH* (`125–140 ngày`, ví dụ *BC15, Bắc Thơm 7, Khang Dân 18, J02*):**
-  * Kỳ đẻ nhánh gặp mưa phùn nồm ẩm rơi vào `29–62 DAS` (*Đạo ôn lá*); kỳ trỗ bông nhạy cảm với *Đạo ôn cổ bông* rơi vào **`91–106 DAS`**.
+### 3.1. Nội suy Ngày gieo sạ (`DAS`) về Đúng 5 Giai đoạn Chuẩn (`src/tinh_dac_trung.py`)
+Để triệt tiêu hoàn toàn độ lệch phân phối giữa lúc huấn luyện (dùng lịch mùa vụ vùng) và lúc triển khai thực tế (`Train–Serve Skew` – **T1**), bảng [`bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv`](../data/07_giong_lua_va_canh_tac/bang_noi_suy_giai_doan_lua_theo_ngay_gieo_sa.csv) (`15` mốc) và hàm `noi_suy_giai_doan_tu_das()` trong [`src/tinh_dac_trung.py`](../src/tinh_dac_trung.py) được chuẩn hóa trả về **đúng 1 trong 5 mã giai đoạn** `{'Ma', 'De_nhanh', 'Lam_dong', 'Tro', 'Chin'}` giống hệt tập huấn luyện:
+* **Nhóm ngắn ngày ĐBSCL (`90–98 ngày` — *Đài Thơm 8, OM5451, OM18, Jasmine 85*):** `1–14 DAS` $\rightarrow$ `Ma`; `15–35 DAS` $\rightarrow$ `De_nhanh`; `36–54 DAS` $\rightarrow$ `Lam_dong`; **`55–68 DAS` $\rightarrow$ `Tro`**; `69–98 DAS` $\rightarrow$ `Chin`.
+* **Nhóm trung ngày (`100–115 ngày` — *ST25, ST24* & *Vụ Mùa ĐBSH*):** Kỳ trỗ bông (`Tro`) rơi vào **`66–80 DAS`**.
+* **Nhóm dài ngày *Vụ Chiêm Xuân ĐBSH* (`125–140 ngày` — *BC15, Bắc Thơm 7, Khang Dân 18, J02*):** Kỳ đẻ nhánh (`De_nhanh`) rơi vào `29–62 DAS`; kỳ trỗ bông (`Tro`) nhạy cảm với *Đạo ôn cổ bông* rơi vào **`91–106 DAS`**.
 
-Giai đoạn suy ra từ `DAS` được truyền trực tiếp vào biến `giai_doan_lua` của mô hình Học máy, giúp mô hình phản ứng chính xác với thời điểm cây lúa mẫn cảm nhất.
+*(Nếu người dùng chưa nhập ngày gieo sạ cụ thể của ruộng, hệ thống mặc định lấy `giai_doan_chuan` của tuần đó từ bảng `quy_tac_lich_mua_vu_52_tuan.csv`).*
 
-### 3.2. Danh mục 22 Giống lúa Chủ lực & Thang Kháng bệnh IRRI (`danh_muc_22_giong_lua_chu_luc_vn.csv`)
-Bảng dữ liệu chuẩn hóa thang điểm phản ứng dịch hại **IRRI từ `1` (Kháng rất cao) đến `9` (Nhiễm rất nặng)** cho 22 giống lúa phổ biến nhất tại ĐBSCL và ĐBSH, bao gồm các cặp giống đối chứng thực tế:
-* `BAC_THOM_7` (nhiễm Bạc lá cấp `9`) vs. `BAC_THOM_7_KBL` (mang gen kháng `Xa4, xa5, Xa21` $\rightarrow$ cấp `2`).
-* `BC15` (nhiễm Đạo ôn cấp `8`) vs. `BC15_02_KDO` (mang gen kháng `Pita` $\rightarrow$ cấp `2`).
+### 3.2. Danh mục 22 Giống lúa Chủ lực & Thang Kháng bệnh IRRI 1–9 (`danh_muc_22_giong_lua_chu_luc_vn.csv`)
+Chuẩn hóa cấp phản ứng dịch hại **IRRI từ `1` (Kháng rất cao) đến `9` (Nhiễm rất nặng)** cho 22 giống lúa phổ biến nhất tại ĐBSCL và ĐBSH, bao gồm các cặp giống đối chứng gen kháng thực tế:
+* `BAC_THOM_7` (nhiễm Bạc lá cấp `9`) vs. `BAC_THOM_7_KBL` (quy tụ gen `Xa4, xa5, Xa21` $\rightarrow$ cấp `2`).
+* `BC15` (nhiễm Đạo ôn cấp `8`) vs. `BC15_02_KDO` (mang gen `Pita` $\rightarrow$ cấp `2`).
 * `TBR225` (nhiễm Bạc lá cấp `7`) vs. `TBR225_KBL` (mang gen `Xa7` $\rightarrow$ cấp `2`).
-* `JASMINE_85`, `IR50404` (nhóm mẫn cảm cao ở ĐBSCL, cấp `7–8`) vs. `ST25`, `ST24`, `OM18` (kháng Đạo ôn tốt, cấp `2–3`).
+* `JASMINE_85`, `IR50404` (mẫn cảm cao ở ĐBSCL, cấp `7–8`) vs. `ST25`, `ST24`, `OM18` (kháng Đạo ôn tốt, cấp `2–3`).
 
 ### 3.3. Hệ số Điều chỉnh theo Kỹ thuật Canh tác (`quy_tac_he_so_rui_ro_canh_tac.csv`)
-Nếu người dùng cung cấp thêm thông tin chăm sóc ruộng (mật độ gieo sạ, mức bón phân đạm N, chế độ nước mặt ruộng, lịch sử phun thuốc trong 7–14 ngày qua), hệ thống áp dụng các hệ số sinh học tương ứng (ví dụ: bón thừa đạm làm tăng hệ số Đạo ôn `1.60×` và Bạc lá `1.55×`; sạ dày `>140 kg/ha` làm tăng hệ số Khô vằn `1.55×`).
+Cung cấp `11` quy tắc hệ số sinh học $\gamma_{\text{canh tác}}(d)$ theo 4 nhóm yếu tố: mật độ gieo sạ, mức bón phân đạm N, chế độ nước mặt ruộng và lịch sử phun thuốc BVTV trong 7–14 ngày qua (ví dụ: bón thừa đạm làm tăng hệ số nguy cơ Đạo ôn `1.60×` và Bạc lá `1.55×`; sạ dày `>140 kg/ha` làm tăng hệ số Khô vằn `1.55×`; vừa phun thuốc đặc trị trong 7 ngày giảm hệ số còn `0.25–0.40×`).
 
 ---
 
-## 4. Công thức Hiệu chỉnh Xác suất Nguy cơ Cấp Thửa ruộng
+## 4. Công thức Hiệu chỉnh Tỷ số Cược Độc lập (`Independent Multi-label Odds Scaling`)
 
-Gọi $P_{\text{ML}}(c \mid \mathbf{x})$ là xác suất dự báo nền từ mô hình Học máy đã hiệu chỉnh (`Calibrated Classifier`) cho lớp $c \in \{\text{Dao\_on}, \text{Bac\_la}, \text{Kho\_van}, \text{Lem\_lep\_hat}, \text{Khong\_benh}\}$.
+Khác với bài toán đơn nhãn cũ (nơi tổng xác suất các lớp buộc phải bằng `1`), trong bài toán **Đa nhãn**, một ruộng lúa có thể đồng thời có nguy cơ cao cả *Bạc lá* lẫn *Lem lép hạt* sau mưa bão. Vì vậy, xác suất của từng bệnh $d \in \{\text{co\_dao\_on}, \text{co\_bac\_la}, \text{co\_kho\_van}, \text{co\_lem\_lep}\}$ được hiệu chỉnh **độc lập thông qua Tỷ số cược (`Odds`)** để luôn đảm bảo đầu ra nằm chặt trong khoảng $(0, 1)$ mà không triệt tiêu lẫn nhau:
 
-Với mỗi bệnh $c \neq \text{Khong\_benh}$, hệ số mẫn cảm giống lúa $\beta_{\text{giống}}(g, c)$ được quy đổi từ cấp nhiễm IRRI của giống $g$ so với mức nền trung bình của vùng ($\overline{\text{IRRI}}_{\text{vùng}, c}$):
+1. **Hệ số mẫn cảm giống lúa $\beta_{\text{giống}}(g, d)$** so với mức trung bình chuẩn IRRI (`5.0`):
+   $$\beta_{\text{giống}}(g, d) = \exp\!\Big(\lambda \cdot \big(\text{IRRI}_{g, d} - 5.0\big)\Big), \qquad (\lambda \approx 0.22)$$
+2. **Hiệu chỉnh Tỷ số cược (`Odds`) từ xác suất nền cấp tỉnh $P_{\text{ML}}(d \mid \mathbf{x})$** (với $P_{\text{ML}}$ được kẹp an toàn trong $[\varepsilon, 1-\varepsilon], \varepsilon = 10^{-4}$):
+   $$\text{Odds}_{\text{ruộng}}(d) = \frac{P_{\text{ML}}(d \mid \mathbf{x})}{1 - P_{\text{ML}}(d \mid \mathbf{x})} \cdot \beta_{\text{giống}}(g, d) \cdot \gamma_{\text{canh tác}}(d)$$
+3. **Quy đổi ngược về xác suất hiệu chỉnh cuối cùng cho từng bệnh $d$:**
+   $$P_{\text{ruộng}}(d \mid \mathbf{x}, g) = \frac{\text{Odds}_{\text{ruộng}}(d)}{1 + \text{Odds}_{\text{ruộng}}(d)} \in (0, 1)$$
 
-$$\beta_{\text{giống}}(g, c) = \exp\!\Big(\lambda \cdot \big(\text{IRRI}_{g, c} - \overline{\text{IRRI}}_{\text{vùng}, c}\big)\Big), \quad (\lambda \approx 0.22)$$
-
-Kết hợp với hệ số canh tác $\gamma_{\text{canh tác}}(c)$ (mặc định $= 1.0$ nếu người dùng không nhập chi tiết canh tác), điểm nguy cơ hiệu chỉnh và xác suất chuẩn hóa cuối cùng là:
-
-$$S(c) = \begin{cases} P_{\text{ML}}(c \mid \mathbf{x}) \cdot \beta_{\text{giống}}(g, c) \cdot \gamma_{\text{canh tác}}(c), & \text{nếu } c \neq \text{Khong\_benh} \\ P_{\text{ML}}(\text{Khong\_benh} \mid \mathbf{x}), & \text{nếu } c = \text{Khong\_benh} \end{cases}$$
-
-$$P_{\text{ruộng}}(c \mid \mathbf{x}, g) = \frac{S(c)}{\sum_{c'} S(c')}$$
-
-Nhờ cơ chế này:
-* Cùng một tuần sương mù ẩm lạnh tại Thái Bình, thửa ruộng cấy giống **`BC15` nguyên bản (cấp nhiễm 8, 95 ngày sau cấy – đang trỗ)** sẽ nhận cảnh báo nguy cơ *Đạo ôn* rất cao (ví dụ `>80%`), trong khi thửa ruộng sát bên cấy **`BC15-02 kháng đạo ôn` (cấp nhiễm 2)** được hạ mức nguy cơ xuống ngưỡng an toàn/trung bình thấp hoàn toàn tự động và nhất quán về mặt nông học.
+Nhờ công thức tỷ số cược độc lập này:
+* Nếu không nhập thông tin giống/canh tác ($\beta = 1, \gamma = 1$), hệ thống giữ nguyên chính xác xác suất nền cấp tỉnh $P_{\text{ML}}(d \mid \mathbf{x})$.
+* Cùng một tuần mưa phùn nồm ẩm tại Thái Bình có nguy cơ nền Đạo ôn cấp tỉnh $P_{\text{ML}} = 65\%$, ruộng cấy **`BC15` nguyên bản (IRRI cấp 8, bón thừa đạm)** được nâng cảnh báo lên mức nguy cấp (`~85%`), trong khi ruộng cấy **`BC15-02 kháng đạo ôn` (IRRI cấp 2, bón đạm cân đối)** được điều chỉnh xuống mức trung bình thấp (`~45%`) hoàn toàn hợp lý về mặt bệnh học thực vật.

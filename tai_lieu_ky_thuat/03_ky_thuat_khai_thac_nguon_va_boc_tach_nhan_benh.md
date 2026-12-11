@@ -1,68 +1,64 @@
-# TÀI LIỆU KỸ THUẬT 03: KỸ THUẬT THẨM ĐỊNH NGUỒN SỐNG, KHAI THÁC ĐA KÊNH & BÓC TÁCH NHÃN DỊCH HẠI LÚA
+# TÀI LIỆU KỸ THUẬT 03: KỸ THUẬT THẨM ĐỊNH NGUỒN SỐNG, THU THẬP BỔ SUNG ĐBSH & BÓC TÁCH NHÃN ĐA NHÃN
 
 ## 1. Thách thức Thực tế khi Thu thập Nhãn Bệnh hại Lúa tại Việt Nam
 
-Nhãn mục tiêu (`nhan_benh_chinh`) là thành phần khó thu thập nhất của dự án vì Việt Nam chưa có cổng Open Data cung cấp sẵn file CSV diện tích nhiễm bệnh lúa theo tuần/tỉnh. Hơn nữa, quá trình kiểm tra kết nối mạng tự động (`HTTP HEAD/GET Probe`) đối với danh sách URL tham khảo ban đầu cho thấy:
-* **100% (6/6) tên miền Sở NN&PTNT cấp tỉnh cũ** (`chicucttbvtvdongthap.gov.vn`, `sonnptnt.angiang.gov.vn`, `snnptnt.kiengiang.gov.vn`, `sonongnghiep.thaibinh.gov.vn`, `snnptnt.namdinh.gov.vn`, `sonnptnt.haiduong.gov.vn`) và `cuctrongtrot.gov.vn` **đều không còn phân giải được DNS** (do thay đổi hạ tầng cổng thông tin và sáp nhập Bộ/Tỉnh năm 2025).
-* Thậm chí trên kho quốc tế, một số mã bản ghi do công cụ tìm kiếm tổng hợp tự động gợi ý (như `zenodo.org/records/13358055`) khi kiểm tra trực tiếp qua Zenodo REST API thực chất lại là bài báo vi sinh y học không liên quan đến cây lúa.
+Nhãn mục tiêu (4 cờ bệnh đa nhãn `co_dao_on`, `co_bac_la`, `co_kho_van`, `co_lem_lep`) là thành phần khó thu thập và dễ phát sinh sai lệch phương pháp luận nhất vì Việt Nam chưa có cổng Open Data cung cấp sẵn file CSV diện tích nhiễm bệnh lúa theo tuần/tỉnh. Quá trình kiểm tra kết nối mạng tự động (`HTTP HEAD/GET Probe`) đối với danh sách URL tham khảo ban đầu cho thấy:
+* **100% (6/6) tên miền Sở NN&PTNT cấp tỉnh cũ** (`chicucttbvtvdongthap.gov.vn`, `sonnptnt.angiang.gov.vn`, `snnptnt.kiengiang.gov.vn`, `sonongnghiep.thaibinh.gov.vn`, `snnptnt.namdinh.gov.vn`, `sonnptnt.haiduong.gov.vn`) và `cuctrongtrot.gov.vn` **đều đã ngừng phân giải DNS** sau đợt sáp nhập Bộ/Tỉnh tháng 07/2025.
+* Trên kho quốc tế, một số mã bản ghi gợi ý tự động (như `zenodo.org/records/13358055`) khi kiểm tra trực tiếp qua Zenodo REST API thực chất là bài báo vi sinh y học không liên quan đến cây lúa.
 
-Từ thực tế đó, chúng tôi thiết lập nguyên tắc kỹ thuật bắt buộc: **Mọi nguồn đưa vào dự án phải vượt qua kiểm định kết nối `HTTP 200` và kiểm tra nội dung mẫu thực tế trước khi viết bộ thu thập**.
-
----
-
-## 2. Khám phá Kỹ thuật Đột phá: Khai thác Kho Bản tin Tuần Quốc gia qua WordPress REST API (VFA)
-
-Khi phân tích cấu trúc DOM và REST endpoint của cổng thông tin **Hiệp hội Lương thực Việt Nam (`https://vietfood.org.vn`)**, chúng tôi phát hiện hệ thống vận hành trên nền tảng có mở cổng **WordPress JSON API v2** công khai:
-* `GET https://vietfood.org.vn/wp-json/wp/v2/categories?per_page=100`
-  * Danh mục `id = 41` (`du-bao-sau-benh`): Chứa trọn bộ **168 Bản tin định kỳ hàng tuần *"Tình hình sinh vật gây hại cây lúa"*** kéo dài liên tục từ tháng `05/2021` đến tháng `01/2026`!
-  * Danh mục `id = 39` (`tien-do-san-xuat`): Chứa **18 Báo cáo tổng hợp tiến độ gieo sạ – thu hoạch lúa**.
-
-### Giá trị Đặc biệt của 168 Bản tin Tuần này:
-Mỗi bản tin là báo cáo tổng hợp chính quy theo biểu mẫu thống nhất của ngành Bảo vệ thực vật trên phạm vi toàn quốc, gồm 3 phần chuẩn hóa:
-1. **Mục I – Tình hình thời tiết & Sinh trưởng cây lúa:** Nêu rõ diện tích và giai đoạn sinh trưởng (*Mạ, Đẻ nhánh, Đòng – Trỗ, Chín*) của `Các tỉnh Bắc Bộ` và `Các tỉnh Nam Bộ`.
-2. **Mục II – Tình hình SVGH chủ yếu trong tuần:** Liệt kê từng đối tượng dịch hại (*Bệnh đạo ôn lá, Bệnh đạo ôn cổ bông, Bệnh bạc lá, Bệnh khô vằn, Bệnh đen/lem lép hạt, Rầy hại lúa, Sâu cuốn lá nhỏ...*) kèm **tổng diện tích nhiễm (ha)**, **diện tích nhiễm nặng (ha)**, so sánh với kỳ trước & cùng kỳ năm trước (`CKNT`), và quan trọng nhất là câu chuẩn hóa:
-   > *"Phân bố chủ yếu tại các tỉnh: Thái Bình, Nam Định, Hải Dương, ... An Giang, Đồng Tháp, Kiên Giang..."*
-3. **Mục III – Dự báo SVGH tuần tới:** Đưa ra cảnh báo xu thế bệnh tuần kế tiếp riêng cho từng tiểu vùng (`a) Các tỉnh Bắc Bộ`, `d) Các tỉnh Nam Bộ`).
+Từ thực tế đó, mọi nguồn đưa vào dự án đều phải vượt qua kiểm định kết nối `HTTP 200`, lưu trữ toàn văn JSON/CSV tách biệt từng nguồn trong `data/05_nhan_dich_hai_lua/nguon_thu_thap_goc/` và kiểm định cấu trúc tự động trước khi trích xuất nhãn.
 
 ---
 
-## 3. Khai thác Bổ sung 3 Kênh Độc lập (PPD, Báo Nông nghiệp, Khuyến nông)
+## 2. Khai thác Kho 168 Bản tin Tuần Quốc gia qua WordPress REST API (VFA)
 
-Để làm giàu dữ liệu sự kiện dịch hại và tài liệu chuyên môn (lưu tách biệt hoàn toàn trong `05_nhan_dich_hai_lua/nguon_thu_thap_goc/`), script `04_thu_thap_ban_tin_dich_hai_viet_nam.py` triển khai thêm 3 kỹ thuật thu thập chuyên biệt:
+Khi phân tích REST endpoint của cổng thông tin **Hiệp hội Lương thực Việt Nam (`https://vietfood.org.vn`)**, nhóm phát hiện cổng **WordPress JSON API v2** công khai:
+* Danh mục `id = 41` (`du-bao-sau-benh`): Lưu trữ trọn bộ **168 Bản tin định kỳ hàng tuần *"Tình hình sinh vật gây hại cây lúa"*** kéo dài liên tục giai đoạn `2021–2026`.
+* Danh mục `id = 39` (`tien-do-san-xuat`): Chứa **18 Báo cáo tổng hợp tiến độ gieo sạ – thu hoạch lúa**.
 
-1. **Cục Trồng trọt & Bảo vệ thực vật (`01_cuc_bvtv_ppd/`):**
-   * Xử lý cơ chế phân trang **ASP.NET WebForms PostBack** (`__VIEWSTATE`, `__EVENTVALIDATION`, `__EVENTTARGET = ctl00$cphMain$ctl00$pager`) trên trang `https://www.ppd.gov.vn/canh-bao-svgh.html`.
-   * Thu thập 16 văn bản chỉ đạo chuyên ngành và tự động tải về 4 tệp văn bản gốc đính kèm (`.pdf`/`.doc`), bao gồm tài liệu chuyên sâu `luu_y_phong_tru_benh_dao_on_2021.doc`, công điện phòng trừ dịch hại và quyết định quy trình IPM trên cây trồng.
-   * *Lọc sạch dữ liệu ngoại lai:* Trong quá trình kiểm định sau tải về, các phụ lục PDF quy trình IPM trên cây ăn quả (bưởi, cam, xoài, chuối...) đi kèm Quyết định 5114 đã được lọc bỏ để giữ thư mục đính kèm tinh gọn 100% phục vụ cây lúa và BVTV đại cương.
-2. **Báo Nông nghiệp và Môi trường (`04_bao_nong_nghiep/`):**
-   * Phát hiện form tìm kiếm thực của tòa soạn là `/?mod=archive&act=search&search=<tu_khoa>` (thay vì `/tim-kiem.html` chỉ trả về tin trang chủ).
-   * Thực hiện 14 truy vấn chuyên biệt theo tổ hợp *(tên bệnh × tên tỉnh)*, thu thập toàn văn **97 bài báo chuyên sâu về dịch hại lúa** kèm ngày xuất bản chuẩn từ thẻ `<meta property="article:published_time">`.
-3. **Trung tâm Khuyến nông Quốc gia (`03_khuyen_nong_quoc_gia/`):**
-   * Thu thập 8 bài hướng dẫn kỹ thuật quản lý dịch hại theo mùa vụ Bắc – Nam.
+Mỗi bản tin là báo cáo tổng hợp theo biểu mẫu thống nhất gồm 3 phần chuẩn hóa:
+1. **Mục I – Tình hình thời tiết & Sinh trưởng cây lúa:** Thống kê diện tích đứng ruộng (`ha`) theo từng giai đoạn sinh trưởng tại `2.1. Các tỉnh Bắc Bộ` và `2.4. Các tỉnh Nam Bộ`.
+2. **Mục II – Tình hình SVGH chủ yếu trong tuần:** Nêu từng đối tượng dịch hại (*Bệnh đạo ôn lá, Bệnh đạo ôn cổ bông, Bệnh bạc lá, Bệnh khô vằn, Bệnh đen/lem lép hạt...*) kèm tổng diện tích nhiễm (`ha`) và danh sách địa phương: *"Phân bố chủ yếu tại các tỉnh: ..."*.
+3. **Mục III – Dự báo SVGH tuần tới:** Cảnh báo xu thế dịch hại tuần kế tiếp theo từng vùng.
 
 ---
 
-## 4. Thiết kế Bộ Bóc tách Cấu trúc NLP Regex & Xử lý Lỗi Cắt cụt Văn bản
+## 3. Khai thác Đa Kênh & Thu thập Bổ sung Chuyên sâu cho Vùng ĐBSH (5 Kho Nguồn Gốc)
 
-Quá trình chuyển đổi 168 bản tin văn bản dài (5.000 – 13.000 ký tự/bản tin) thành bảng cấu trúc `nhan_benh_lua_theo_tuan_6_tinh.csv` (`1.008 dòng`) đã trải qua **2 vòng tinh chỉnh kỹ thuật quan trọng**:
+Để khắc phục hiện tượng bản tin VFA thiên về vùng sản xuất lúa hàng hóa ĐBSCL (ít nhắc tên các tỉnh ĐBSH khi diện tích nhiễm nhỏ – lỗi **Reporting Bias L3**), [`scripts/04_thu_thap_ban_tin_dich_hai_viet_nam.py`](../scripts/04_thu_thap_ban_tin_dich_hai_viet_nam.py) khai thác và lưu trữ tách biệt **5 kho văn bản gốc**:
 
-### 4.1. Phát hiện & Khắc phục Lỗi Cắt cụt Danh sách Tỉnh (Regex Truncation Bug)
-* **Ở vòng chạy thử nghiệm đầu tiên:** Biểu thức chính quy giới hạn độ dài mỗi mục bệnh ở mức `520 ký tự` và chỉ dùng dấu ngắt mục dạng số `1.2.`, `1.3.` hoặc `– Bệnh`. Kiểm định thống kê phát hiện tỉnh `Hải Dương` bị `0` ca dương tính và bệnh `Kho_van` chỉ bắt được `4` ca!
-* **Phân tích nguyên nhân gốc (Root Cause Analysis):**
-  1. Trong nhiều bản tin giai đoạn 2021–2024, các mục dịch hại được ngăn cách bởi dấu gạch ngang đứng trước tên côn trùng/động vật hại (như `; – Rầy hại lúa:`, `; – Sâu cuốn lá nhỏ:`, `; – Ốc bươu vàng:`, `; – Chuột:`), khiến biểu thức ngắt cũ bỏ lỡ ranh giới của bệnh `Khô vằn`.
-  2. Nhiều đoạn liệt kê tới hơn 20 tỉnh thành kéo dài tới **600–900 ký tự** (ví dụ bản tin `2024-05-16`, từ khóa `"Hải Dương"` xuất hiện ở ký tự thứ ~580, ngay sau ngưỡng cắt 520 ký tự!).
-* **Giải pháp ở vòng tinh chỉnh hoàn thiện:**
-  * Mở rộng cửa sổ quét mỗi mục bệnh lên **`1.200 ký tự`** kết hợp bộ nhận diện điểm dừng ngữ cảnh chính xác (`ITEM_STOP` bắt đầy đủ cả đánh số `\d+\.\d+\.` lẫn chuỗi phân cách `; – (Bệnh|Sâu|Rầy|Ốc|Chuột|Bọ|Lúa cỏ|Muỗi|Nhện)`).
-  * Chuẩn hóa Unicode về dạng dựng sẵn **`NFC`** (`unicodedata.normalize('NFC', text)`) trước khi khớp từ khóa nhằm triệt tiêu lỗi lệch mã dấu tiếng Việt tổ hợp (`NFD`) và dựng sẵn (`NFC`).
-* **Kết quả sau tinh chỉnh:** Số bản ghi dương tính thực tế tăng từ `455` lên **`524` bản ghi có bệnh**, trong đó `Kho_van` tăng vọt từ `4` lên **`39` ca**, `Bac_la` đạt **`177` ca**, nhóm `Dao_on` đạt **`255` ca** (`160` cổ bông + `95` đạo ôn lá), `Lem_lep_hat` đạt **`51` ca**, và cả 6/6 tỉnh đều có đầy đủ dữ liệu ghi nhận dịch!
+1. **Hiệp hội Lương thực Việt Nam (`02_hiep_hoi_luong_thuc_vfa/`):** 168 bản tin giám sát định kỳ hàng tuần cấp quốc gia.
+2. **Cục Trồng trọt & Bảo vệ thực vật (`01_cuc_bvtv_ppd/`):** Xử lý phân trang **ASP.NET WebForms PostBack** trên `ppd.gov.vn`, thu thập 16 văn bản chỉ đạo và 4 tài liệu đính kèm `.pdf`/`.doc` chuyên ngành lúa & IPM.
+3. **Báo Nông nghiệp và Môi trường (`04_bao_nong_nghiep/`):** Khai thác endpoint `/?mod=archive&act=search&search=<tu_khoa>`, lưu trữ toàn văn 97 bài báo dịch hại lúa kèm ngày xuất bản từ thẻ `<meta property="article:published_time">`.
+4. **Trung tâm Khuyến nông Quốc gia (`03_khuyen_nong_quoc_gia/`):** 8 bài hướng dẫn quản lý dịch hại theo mùa vụ Bắc – Nam.
+5. **Kho bổ sung chuyên sâu Miền Bắc – ĐBSH (`05_bo_sung_mien_bac_dbsh/` — `89` văn bản):**
+   * Thu thập trực tiếp từ **Chi cục TT&BVTV Hải Phòng mới** (`chicuctrongtrotvabaovethucvat.haiphong.gov.vn` — phụ trách địa bàn Hải Dương sau sáp nhập 07/2025), **Sở NN&MT Hưng Yên mới** & cổng huyện *Đông Hưng, Kiến Xương* (địa bàn Thái Bình), **Sở NN&MT Ninh Bình mới** & cổng huyện *Nam Trực, Hải Hậu, Giao Thủy, Nghĩa Hưng* (địa bàn Nam Định), cùng Báo Hải Dương / Hải Phòng.
+   * **Kỹ thuật cô lập vùng nội dung chính (DOM Main-Content Isolation):** Trước khi chạy Regex tìm tên bệnh, bộ bóc tách cắt bỏ hoàn toàn các khối thanh bên / chân trang (*"Tin khác", "Tin liên quan", "Bài viết mới"*) để không khớp nhầm tiêu đề các bài viết khác trên cùng trang web.
+   * **Ánh xạ 64 huyện sau sáp nhập 07/2025:** Sử dụng bảng `anh_xa_64_huyen_truoc_sau_sap_nhap_2025.csv` (loại trừ 7 tên huyện trùng lặp liên tỉnh) để quy chiếu chính xác các văn bản tỉnh mới về đúng 3 tỉnh gốc `thai_binh`, `nam_dinh`, `hai_duong`. Kết quả trích xuất được **`52` bản ghi sự kiện/thông báo chuẩn hóa** trong `su_kien_benh_lua_tu_bao_chi_6_tinh.csv` (trong đó **`36` bản ghi thuộc ĐBSH**, bao gồm **`10` thông báo chính thức từ Chi cục TT&BVTV tỉnh** với cả `5` thông báo xác thực âm tính không phát sinh ổ dịch bệnh lúa).
 
-### 4.2. Giải quyết Thiên lệch Báo chí (Reporting Bias) khi Tạo Nhãn `Khong_benh`
-Một bẫy kinh điển trong Học máy ứng dụng là gán nhãn `0` (`Khong_benh`) cho mọi tuần không tìm thấy bài báo. Cách đó sai về mặt thống kê vì báo chí chỉ viết bài khi dịch bùng phát lớn; một tuần không có bài báo có thể vẫn đang nhiễm bệnh rải rác hoặc đơn giản là phóng viên không đưa tin.
+---
 
-Trong bộ dữ liệu này, **484 dòng nhãn `Khong_benh`** trong `nhan_benh_lua_theo_tuan_6_tinh.csv` được sinh ra **100% từ các tuần ĐÃ CÓ Bản tin giám sát định kỳ cấp Quốc gia**: tức là tuần đó hệ thống BVTV cả nước có thực hiện điều tra đồng ruộng và lập báo cáo, nhưng tỉnh mục tiêu không nằm trong nhóm tỉnh có diện tích nhiễm đáng kể. Nhờ đó, nhãn `Khong_benh` thực sự mang ý nghĩa **"An toàn / Dưới ngưỡng bùng phát dịch"** một cách khách quan.
+## 4. Nâng cấp Bộ Bóc tách NLP Regex `v2.0` Sang Đa nhãn & Kiểm soát Độ tin cậy Nhãn
+
+### 4.1. Khắc phục Triệt để Lỗi Cắt cụt Văn bản & Lỗi Đơn nhãn Thứ tự Cố định (`L1`)
+* **Mở rộng cửa sổ quét & `re.finditer` toàn diện:** Sử dụng biểu thức điểm dừng `ITEM_STOP` nhận diện đầy đủ cả mục đánh số lẫn dấu ngắt đối tượng sâu hại (`; – Rầy`, `; – Sâu cuốn lá`, `; – Ốc bươu vàng`...), chuẩn hóa Unicode `NFC`, và dùng `re.finditer` quét trọn mọi khối mô tả bệnh trong Phần II (tránh khớp nhầm từ nhắc thoáng qua ở đoạn mở đầu).
+* **Kiểm định tự động cấu trúc bản tin (`T3`):** Mọi bản tin tuần VFA đều phải qua chốt kiểm tra tự động phát hiện $\ge 1$ khối SVGH; kết quả **`168/168` bản tin đạt `100%`** (`0` bản tin lỗi định dạng).
+* **Chuyển từ chọn bệnh đầu tiên sang Đa nhãn 4 cờ nhị phân (`Q1`):** Thay vì gán `primary_label = matched_diseases[0]` khiến bệnh đứng đầu danh sách (`Dao_on`) che khuất các bệnh đồng nhiễm phía sau, bộ bóc tách xuất đầy đủ **4 cờ nhị phân độc lập**:
+  * `co_dao_on` (gộp `Dao_on_la` + `Dao_on_co_bong`): **`288`** dòng dương tính trong VFA (`324` toàn tập thô).
+  * `co_bac_la`: **`401`** dòng dương tính trong VFA (`426` toàn tập thô).
+  * `co_kho_van`: tăng từ `39` (đơn nhãn cũ) lên **`89`** dòng trong VFA (**`108`** toàn tập thô).
+  * `co_lem_lep`: tăng vọt từ `51` (đơn nhãn cũ) lên **`425`** dòng trong VFA (**`436`** toàn tập thô).
+
+### 4.2. Bóc tách Giai đoạn Diện tích Đứng ruộng Lớn nhất Làm Cột Tham khảo (`R6`)
+Ở Phần I.2 của bản tin VFA (`2.1. Các tỉnh Bắc Bộ` và `2.4. Các tỉnh Nam Bộ`), hàm `extract_stage_for_province_or_region` ưu tiên câu nêu đích danh tỉnh; nếu chỉ có bảng thống kê toàn miền thì cộng dồn diện tích đứng ruộng hiện tại (`ha`, loại trừ phần đã thu hoạch) để chọn giai đoạn chiếm diện tích lớn nhất. Cột `giai_doan_lua_ghi_nhan_tho` này **chỉ dùng để kiểm chứng tỉ lệ khớp với lịch mùa vụ chuẩn ở Notebook P1 (`R6`)**, không đưa vào ma trận đặc trưng `X`.
+
+### 4.3. Phân tầng Độ tin cậy Nhãn `do_tin_cay_nhan` Chống Thiên lệch Đưa tin (`L3, R2`)
+Mỗi bản ghi được gắn cặp thuộc tính truy vết **`nguon_nhan`** (`vfa`, `chi_cuc_tinh`, `bao_chi`) và **`do_tin_cay_nhan`**:
+* **`do_tin_cay_nhan = 'cao'`:** Gán cho toàn bộ các tuần giám sát tại vùng trọng tâm ĐBSCL của VFA, mọi tuần tại ĐBSH có ghi nhận bệnh dương tính, và mọi thông báo định kỳ chính thức từ Chi cục TT&BVTV tỉnh (kể cả tuần Chi cục xác thực không có dịch bệnh).
+* **`do_tin_cay_nhan = 'thap'`:** Gán cho các tuần tại ĐBSH mà chỉ có bản tin quốc gia VFA không nhắc tên tỉnh (không có thông báo cấp tỉnh đối chứng), giúp tách riêng `601` dòng tin cậy cao cho tập huấn luyện chính và giữ `330` dòng tin cậy thấp cho thử nghiệm phụ đối chứng ở giai đoạn huấn luyện mô hình.
 
 ---
 
 ## 5. Xác thực Dữ liệu Mở Quốc tế Đối chiếu (`06_du_lieu_quoc_te_doi_chieu`)
 
-Thông qua truy vấn trực tiếp vào công cụ tìm kiếm của Zenodo API (`https://zenodo.org/api/records?q=rice+pest+surveillance+weekly+weather`), chúng tôi đã xác định đúng mã bản ghi chuẩn **`21972083`** (*A dataset of seven-year weekly rice pest surveillance, climate, and lunar-phase observations from Midsayap, Philippines*) gồm 15 tệp dữ liệu (366 tuần quan trắc liên tục kết hợp khí tượng NASA POWER), tải về đầy đủ và Việt hóa toàn bộ tên tệp/tên cột để nhóm có thể dùng kiểm thử kiến trúc mô hình chuỗi thời gian độc lập với dữ liệu Việt Nam.
+Thông qua Zenodo REST API, dự án lưu trữ độc lập 3 bản ghi quốc tế đã xác thực (`21972083` — 366 tuần giám sát dịch hại lúa & khí tượng NASA POWER tại Midsayap, Philippines; `10399258`; `7000146`) để đối chiếu phương pháp luận chuỗi thời gian mà không trộn lẫn với dữ liệu thực địa Việt Nam.
